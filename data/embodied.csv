@@ -1,0 +1,7 @@
+Benchmark,ZDTaichu5.1-4B,Embodied-R1.5 (8B),Cosmos3 Nano,ACE-Brain-0.5 (8B),RoboBrain 2.5 (8B),MiMo Embodied (7B)
+RoboSpatial-Home,62.57,72.00,66.40,65.90,67.30,60.10
+VSI-Bench,57.24,56.30,50.40,57.90,43.90,45.00
+ViewSpatial,62.27,43.90,55.00,48.30,39.30,39.70
+ERQA,51.50,42.30,47.50,45.30,44.30,44.80
+CV-Bench,89.28,86.90,88.30,85.00,88.00,89.40
+Mean (5 benchmarks),64.57,60.28,61.52,60.48,56.56,55.80

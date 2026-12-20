@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 362" width="900" height="362" role="img">
+<title>Embodied models · Mean score</title><rect width="100%" height="100%" fill="white"/>
+<g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft Yahei, sans-serif" style="font-variant-numeric:tabular-nums">
+<path d="M50 295.00H890" stroke="#ccc6d8"/>
+<text x="38" y="300.00" font-size="14" fill="#675e79" font-weight="450" text-anchor="end">0</text>
+<path d="M50 259.14H890" stroke="#eae7f1"/>
+<text x="38" y="264.14" font-size="14" fill="#675e79" font-weight="450" text-anchor="end">10</text>
+<path d="M50 223.29H890" stroke="#eae7f1"/>
+<text x="38" y="228.29" font-size="14" fill="#675e79" font-weight="450" text-anchor="end">20</text>
+<path d="M50 187.43H890" stroke="#eae7f1"/>
+<text x="38" y="192.43" font-size="14" fill="#675e79" font-weight="450" text-anchor="end">30</text>
+<path d="M50 151.57H890" stroke="#eae7f1"/>
+<text x="38" y="156.57" font-size="14" fill="#675e79" font-weight="450" text-anchor="end">40</text>
+<path d="M50 115.71H890" stroke="#eae7f1"/>
+<text x="38" y="120.71" font-size="14" fill="#675e79" font-weight="450" text-anchor="end">50</text>
+<path d="M50 79.86H890" stroke="#eae7f1"/>
+<text x="38" y="84.86" font-size="14" fill="#675e79" font-weight="450" text-anchor="end">60</text>
+<path d="M50 44.00H890" stroke="#eae7f1"/>
+<text x="38" y="49.00" font-size="14" fill="#675e79" font-weight="450" text-anchor="end">70</text>
+<text x="120.0" y="324" font-size="14.5" fill="#5b35b2" font-weight="670" text-anchor="middle">ZDTaichu5.1-4B</text>
+<rect x="83.00" y="63.47" width="74.00" height="231.53" rx="3" fill="#7450cb"/>
+<text x="120.0" y="53.47" font-size="18" fill="#5b35b2" font-weight="680" text-anchor="middle">64.57</text>
+<text x="260.0" y="324" font-size="14.5" fill="#292339" font-weight="550" text-anchor="middle">Cosmos3 Nano</text>
+<rect x="223.00" y="74.41" width="74.00" height="220.59" rx="3" fill="#b7b0d1"/>
+<text x="260.0" y="64.41" font-size="18" fill="#292339" font-weight="570" text-anchor="middle">61.52</text>
+<text x="400.0" y="324" font-size="14.5" fill="#292339" font-weight="550" text-anchor="middle">ACE-Brain-0.5</text>
+<text x="400.0" y="343" font-size="14" fill="#675e79" font-weight="450" text-anchor="middle">(8B)</text>
+<rect x="363.00" y="78.14" width="74.00" height="216.86" rx="3" fill="#b7b0d1"/>
+<text x="400.0" y="68.14" font-size="18" fill="#292339" font-weight="570" text-anchor="middle">60.48</text>
+<text x="540.0" y="324" font-size="14.5" fill="#292339" font-weight="550" text-anchor="middle">Embodied-R1.5</text>
+<text x="540.0" y="343" font-size="14" fill="#675e79" font-weight="450" text-anchor="middle">(8B)</text>
+<rect x="503.00" y="78.85" width="74.00" height="216.15" rx="3" fill="#b7b0d1"/>
+<text x="540.0" y="68.85" font-size="18" fill="#292339" font-weight="570" text-anchor="middle">60.28</text>
+<text x="680.0" y="324" font-size="14.5" fill="#292339" font-weight="550" text-anchor="middle">RoboBrain 2.5</text>
+<text x="680.0" y="343" font-size="14" fill="#675e79" font-weight="450" text-anchor="middle">(8B)</text>
+<rect x="643.00" y="92.19" width="74.00" height="202.81" rx="3" fill="#b7b0d1"/>
+<text x="680.0" y="82.19" font-size="18" fill="#292339" font-weight="570" text-anchor="middle">56.56</text>
+<text x="820.0" y="324" font-size="14.5" fill="#292339" font-weight="550" text-anchor="middle">MiMo Embodied</text>
+<text x="820.0" y="343" font-size="14" fill="#675e79" font-weight="450" text-anchor="middle">(7B)</text>
+<rect x="783.00" y="94.92" width="74.00" height="200.08" rx="3" fill="#b7b0d1"/>
+<text x="820.0" y="84.92" font-size="18" fill="#292339" font-weight="570" text-anchor="middle">55.80</text>
+</g></svg>

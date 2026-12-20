@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfcfd">
+<title>ZDTaichu5.1-4B · A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action</title>
+<meta name="description" content="ZDTaichu5.1-4B open-source 4B multimodal embodied foundation model: real-world robot demos, comprehensive benchmarks, core technologies, and open-source ecosystem.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ZDTaichu5.1-4B · A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action">
+<meta property="og:description" content="Open-source 4B multimodal embodied foundation model: 85.0% on LIBERO-PRO, 71.06 general multimodal mean, and #1 (64.57) across 5 embodied benchmarks.">
+<link rel="alternate" hreflang="zh-CN" href="zh.html">
+<link rel="icon" type="image/png" href="assets/taichu-logo.png">
+<link rel="stylesheet" href="assets/blog.css">
+<script defer src="data/benchmarks.js"></script>
+<script defer src="assets/blog.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">Skip to article</a>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <img src="assets/taichu-logo.png" width="32" height="32" alt="">
+      <span>ZDTaichu</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">Research Blog</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#real-world">Robot Demos</a>
+      <a href="#technology">Technology</a>
+      <a href="#ecosystem">Open Source</a>
+      <a href="#citation">Citation</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="share" class="icon-btn" title="Copy link" aria-label="Copy link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 13.8a4.7 4.7 0 0 0 7 0l3-3a4.8 4.8 0 0 0-6.8-6.8l-1.7 1.7M14 10.2a4.7 4.7 0 0 0-7 0l-3 3a4.8 4.8 0 0 0 6.8 6.8l1.7-1.7"/></svg>
+      </button>
+      <a id="language" href="zh.html" lang="zh-CN">简体中文</a>
+      <button id="menu" class="icon-btn" aria-label="On this page">
+        <svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6H19M3 11H19M3 16H19"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+
+<aside id="contents" aria-label="On this page">
+  <button class="dismiss" aria-label="Close">×</button>
+  <div class="toc-title">On This Page</div>
+  <a href="#overview">Overview</a>
+  <a href="#benchmarks">Benchmarks</a>
+  <a href="#real-world">Real-World Demos</a>
+  <a href="#technology">Core Technologies</a>
+  <a href="#ecosystem">Open Source</a>
+  <a href="#citation">Citation</a>
+  <a class="to-top" href="#top">Back to top ↑</a>
+</aside>
+
+<div class="page">
+  <!-- Hero Masthead -->
+  <header class="hero">
+    <img class="hero-photo" src="assets/robot.jpg" width="1380" height="912" alt="A dual-arm robot holding a pipette" fetchpriority="high">
+    <div class="hero-inner">
+      <div class="hero-badge">OPEN RELEASE · 4B MULTIMODAL EMBODIED FOUNDATION MODEL</div>
+      <h1>ZDTaichu5.1-4B</h1>
+      <p class="hero-sub">A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action—delivering fine-grained manipulation, closed-loop recovery, and frontier spatial reasoning at 4B scale.</p>
+      <div class="hero-links">
+        <a class="btn-pill primary" href="https://github.com/Taichu-AI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>
+          GitHub Code
+        </a>
+        <a class="btn-pill ghost" href="https://huggingface.co/TaichuAI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">Model Weights ↗</a>
+        <a class="btn-pill ghost" href="https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT" target="_blank" rel="noopener noreferrer">SFT Dataset ↗</a>
+        <a class="btn-pill ghost" href="https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-RL" target="_blank" rel="noopener noreferrer">RL Dataset ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="article">
+    <!-- Section 1: Overview -->
+    <section id="overview">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">01 · Overview</span>
+          <h2>Overview<a href="#overview" aria-label="Overview">#</a></h2>
+        </div>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-prose">
+          <p>We are releasing <strong>ZDTaichu5.1-4B</strong>, an open-source 4-billion-parameter multimodal foundation model built for physical world understanding and long-horizon embodied action.</p>
+          <p>Accepting text, single or multi-view images, and video, the model produces natural-language reasoning, structured plans, and executable robot control code. Through the PyRUA execution harness, it seamlessly invokes vision-language-action (VLA) tools or performs Direct EEF Control—bridging four simulation suites and real-world robots.</p>
+        </div>
+
+        <div class="overview-subhead">Core Capabilities</div>
+        <div class="cap-list">
+          <div class="cap-item">
+            <span class="cap-num">01</span>
+            <div><strong>Multi-view spatial reasoning</strong><span>Estimate 3D object poses from multiple viewpoints and track geometric state changes over video.</span></div>
+          </div>
+          <div class="cap-item">
+            <span class="cap-num">02</span>
+            <div><strong>Long-horizon planning &amp; recovery</strong><span>Decompose instructions into subgoals, track progress, and replan from execution feedback.</span></div>
+          </div>
+          <div class="cap-item">
+            <span class="cap-num">03</span>
+            <div><strong>Sim-to-real manipulation</strong><span>One 4B weight set spans four simulation benchmarks and dual-arm robots with grippers or dexterous hands.</span></div>
+          </div>
+          <div class="cap-item">
+            <span class="cap-num">04</span>
+            <div><strong>General multimodal &amp; OCR</strong><span>Maintains strong visual reasoning, diagram comprehension, real-world QA, and text recognition.</span></div>
+          </div>
+        </div>
+
+        <div class="overview-subhead">Model Highlights</div>
+        <div class="hl-list">
+          <div class="hl-item">
+            <div class="hl-head">
+              <strong>Long-Horizon Manipulation</strong>
+              <span class="chip-pos">Direct EEF Control 83.10%</span>
+            </div>
+            <p>Reaches <b>85.00%</b> on LIBERO-PRO and <b>64.00%</b> on RoboTwin 2.0 with VLA; under <b>Direct EEF Control</b> without VLA tools, outperforms 27B open baselines across all four suites and surpasses GPT-6 Astra on LIBERO-PRO.</p>
+          </div>
+          <div class="hl-item">
+            <div class="hl-head">
+              <strong>General Vision &amp; Spatial Reasoning</strong>
+              <span class="chip-pos">14-Bench Mean 71.06</span>
+            </div>
+            <p>Outscores Qwen3.5-4B on 13 of 14 benchmarks while surpassing Gemma-4-31B (66.13), ZDTaichu5.0-9B (69.36), GPT-6-Luna (69.27), and Gemini-4-Hydrogen (70.02).</p>
+          </div>
+          <div class="hl-item">
+            <div class="hl-head">
+              <strong>Leading Embodied Spatial Score</strong>
+              <span class="chip-pos">5-Bench Mean 64.57 · #1</span>
+            </div>
+            <p>Ranks #1 across RoboSpatial-Home, VSI-Bench, ViewSpatial, ERQA, and CV-Bench, ahead of Cosmos3 Nano and multiple 7B–8B embodied foundation models.</p>
+          </div>
+          <div class="hl-item">
+            <div class="hl-head">
+              <strong>RoboDojo Performance &amp; Full Open Stack</strong>
+              <span class="chip-pos">Score 38.77 · SR 34.17%</span>
+            </div>
+            <p>Our 4B RoboDojo specialist achieves <b>38.77</b> completion score (+9.80 over GPT-6 Astra direct control); we open-source the general ZDTaichu5.1-4B weights, SFT/RL training code, evaluation harnesses, and RUA datasets including RoboDojo trajectories.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Benchmark Dashboard -->
+    <section id="benchmarks">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">02 · Benchmarks</span>
+          <h2>Benchmarks<a href="#benchmarks" aria-label="Benchmarks">#</a></h2>
+        </div>
+      </div>
+      <p class="sec-lead">We evaluate <strong>embodied manipulation</strong> (With VLA, Direct EEF Control, and RoboDojo Specialist), <strong>general multimodal &amp; spatial reasoning (14 benchmarks)</strong>, and <strong>embodied foundation models (5 benchmarks)</strong>.</p>
+
+      <!-- 2.1 Embodied Manipulation 3-in-1 -->
+      <div class="bench-block" id="manip-panel">
+        <div class="bench-head">
+          <div>
+            <h3>2.1 Embodied Manipulation</h3>
+            <div class="bench-head-sub">Across LIBERO-PRO, RoboTwin 2.0, RoboCasa365, and RoboDojo</div>
+          </div>
+          <div class="ctrl-group">
+            <div class="seg-tabs" id="manip-tabs" role="tablist" aria-label="Manipulation setting">
+              <button type="button" role="tab" data-tab="full" aria-selected="true">With VLA</button>
+              <button type="button" role="tab" data-tab="novla" aria-selected="false">Direct EEF Control</button>
+              <button type="button" role="tab" data-tab="robodojo" aria-selected="false">RoboDojo Specialist</button>
+            </div>
+            <button type="button" class="dl-btn" id="manip-dl">CSV ↓</button>
+          </div>
+        </div>
+        <div class="callout" id="manip-callout"></div>
+        <div class="chart-box">
+          <div class="chart-legend" id="manip-legend"></div>
+          <div class="chart-svg-wrap" id="manip-svg"></div>
+        </div>
+        <div id="manip-table"></div>
+      </div>
+
+      <!-- 2.2 General Vision & Spatial Reasoning -->
+      <div class="bench-block" id="vision-panel">
+        <div class="bench-head">
+          <div>
+            <h3>2.2 General Vision &amp; Spatial Reasoning (14 Benchmarks)</h3>
+            <div class="bench-head-sub">Covering General Vision, Multimodal Reasoning, Basic Spatial Perception, Complex Spatial Reasoning, and Embodied Scene Understanding</div>
+          </div>
+          <button type="button" class="dl-btn" id="vision-dl">CSV ↓</button>
+        </div>
+        <div class="callout" id="vision-callout"></div>
+        <div id="vision-table"></div>
+      </div>
+
+      <!-- 2.3 Embodied Models Head-to-Head -->
+      <div class="bench-block" id="embodied-panel">
+        <div class="bench-head">
+          <div>
+            <h3>2.3 Embodied Model Comparison (5 Spatial Benchmarks)</h3>
+            <div class="bench-head-sub">Click any baseline on the left to inspect per-benchmark deltas on the right</div>
+          </div>
+          <button type="button" class="dl-btn" id="emb-dl">CSV ↓</button>
+        </div>
+        <div class="callout" id="embodied-callout"></div>
+        <div class="embodied-split">
+          <div class="emb-rank-list" id="emb-rank-list"></div>
+          <div class="emb-detail-card" id="emb-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Real-World Showcase -->
+    <section id="real-world">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">03 · Real-World Deployment</span>
+          <h2>Real-World Manipulation<a href="#real-world" aria-label="Real-World Manipulation">#</a></h2>
+        </div>
+      </div>
+      <p class="sec-lead">Through the execution harness, ZDTaichu5.1-4B controls physical dual-arm robots equipped with parallel grippers or dexterous hands—performing multi-stage laboratory pipetting, bottle capping, and 7-piece tangram assembly.</p>
+
+      <div class="video-toolbar">
+        <div class="seg-tabs" id="video-tabs" role="tablist" aria-label="Select a recording">
+          <button type="button" role="tab" aria-selected="true" aria-controls="vid-panel-0">01 Dual Grippers · Pipetting</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="vid-panel-1">02 Dexterous Hands</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="vid-panel-2">03 Tangram Cat</button>
+        </div>
+        <div class="video-controls">
+          <label><input type="checkbox" id="autoplay"> Play in sequence</label>
+          <button type="button" id="expand" class="text-btn" data-less="Show one video">Show all videos</button>
+        </div>
+      </div>
+
+      <div id="recordings">
+        <div id="vid-panel-0">
+          <article class="video-card">
+            <div class="video-card-head">
+              <h3 id="title-tube">Tube placement and coordinated pipetting</h3>
+              <div class="video-meta">
+                <button class="jump-btn" type="button" data-seconds="36">Full replay <b>00:36</b></button>
+                <span class="dur-pill">00:58</span>
+              </div>
+            </div>
+            <div class="player">
+              <video id="video-tube" aria-labelledby="title-tube" width="1920" height="1080" controls playsinline muted preload="none" poster="assets/videos/tube.jpg" src="assets/videos/tube.mp4">
+                <a href="assets/videos/tube.mp4">Watch video</a>
+              </video>
+              <script type="application/json" class="captions">[[0, 4, "Two grippers, three ways to grasp"], [4.4, 9, "The gripper lifts a tube lying on its side."], [9, 13.2, "It turns the tube upright and sets it in the rack."], [13.4, 18, "One gripper holds the dropper steady."], [18, 22, "The other squeezes the bulb."], [22.4, 28, "The grippers repeat the steps over the second tube."], [28.4, 36, "One gripper picks up and places both caps in turn."], [36.4, 41, "Full sequence at 4× speed"], [41, 47, "The code and end-effector values are illustrative."], [47, 52, "The gripper places the caps on the two tubes."], [52.6, 58, "Three grasps for the tubes, the dropper and the caps"]]</script>
+              <button class="start-video" type="button" aria-label="Play · Tube placement and pipetting">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.75Q7 3 8.5 4L20 11Q21.4 12 20 13L8.5 20Q7 21 7 19.25Z"/></svg>
+              </button>
+            </div>
+            <div class="video-card-foot">
+              <span>One pair of grippers uprights tubes into the rack, coordinates dropper holding and bulb squeezing, and caps both tubes.</span>
+              <span class="video-tag">Dual Grippers · Multi-Stage</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="vid-panel-1" hidden>
+          <article class="video-card">
+            <div class="video-card-head">
+              <h3 id="title-hand">Pipetting with dexterous hands</h3>
+              <div class="video-meta">
+                <button class="jump-btn" type="button" data-seconds="36">Full replay <b>00:36</b></button>
+                <span class="dur-pill">00:58</span>
+              </div>
+            </div>
+            <div class="player">
+              <video id="video-hand" aria-labelledby="title-hand" width="1920" height="1080" controls playsinline muted preload="none" poster="assets/videos/hand.jpg" src="assets/videos/hand.mp4">
+                <a href="assets/videos/hand.mp4">Watch video</a>
+              </video>
+              <script type="application/json" class="captions">[[0, 4, "Left hand on the cap, right hand on the pipette"], [4.4, 9, "The left hand removes the cap and sets it down."], [9, 12, "The right hand keeps hold of the pipette."], [12.4, 17, "The right hand lowers the pipette into the bottle."], [17, 22, "It then moves the pipette to the rack."], [22.4, 26, "The pipette passes over three tubes from right to left."], [26, 30, "The grip stays the same throughout."], [30.4, 36, "The left hand puts the cap back on the bottle."], [36.4, 41, "Full sequence at 4× speed"], [41, 47, "The code and end-effector values are illustrative."], [47, 51, "The left hand replaces the cap."], [51.6, 58, "The right hand holds the pipette from start to finish."]]</script>
+              <button class="start-video" type="button" aria-label="Play · Pipetting with dexterous hands">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.75Q7 3 8.5 4L20 11Q21.4 12 20 13L8.5 20Q7 21 7 19.25Z"/></svg>
+              </button>
+            </div>
+            <div class="video-card-foot">
+              <span>The right hand maintains a steady pipette grip across three tubes while the left hand removes and replaces the bottle cap.</span>
+              <span class="video-tag">Dexterous Hands · Fine Control</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="vid-panel-2" hidden>
+          <article class="video-card">
+            <div class="video-card-head">
+              <h3 id="title-tangram">Tangram cat assembly</h3>
+              <div class="video-meta">
+                <button class="jump-btn" type="button" data-seconds="50">Full replay <b>00:50</b></button>
+                <span class="dur-pill">01:18</span>
+              </div>
+            </div>
+            <div class="player">
+              <video id="video-tangram" aria-labelledby="title-tangram" width="1920" height="1080" controls playsinline muted preload="none" poster="assets/videos/tangram.jpg" src="assets/videos/tangram.mp4">
+                <a href="assets/videos/tangram.mp4">Watch video</a>
+              </video>
+              <script type="application/json" class="captions">[[0, 4, "Is each piece aligned once the gripper lets go?"], [4.4, 8, "The gripper lowers to the tabletop."], [8, 11, "It grips the thin piece by its edges."], [11.4, 15, "Both arms work on the same piece."], [15, 19, "The left arm places the cyan triangle."], [19.4, 24, "The right arm nudges it into place."], [24.4, 29, "The gripper turns the pink triangle."], [29, 33, "It lets go and changes its angle."], [33.4, 38, "It lifts the triangle by another edge."], [38.4, 44, "The arms adjust five of the seven pieces."], [44.4, 50, "A final nudge narrows the gap."], [50.4, 54, "Full sequence at 4× speed"], [54, 58, "The code and end-effector values are illustrative."], [58, 61, "The arms align the cyan and blue triangles."], [61, 66, "The gripper turns and regrips the pink triangle."], [66, 69, "The green triangle goes into place."], [69, 73.3, "The yellow square completes the cat."], [73.7, 78, "Two arms assemble seven pieces into a cat."]]</script>
+              <button class="start-video" type="button" aria-label="Play · Tangram cat">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.75Q7 3 8.5 4L20 11Q21.4 12 20 13L8.5 20Q7 21 7 19.25Z"/></svg>
+              </button>
+            </div>
+            <div class="video-card-foot">
+              <span>Sequential pose estimation, rotation alignment, and collision-free placement of all 7 geometric pieces.</span>
+              <span class="video-tag">7-Step Spatial Assembly</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Core Technologies -->
+    <section id="technology">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">04 · Core Technologies</span>
+          <h2>Core Technologies<a href="#technology" aria-label="Core Technologies">#</a></h2>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="bench-head" style="margin-bottom:14px">
+          <div>
+            <h3>Model Architecture &amp; Robot Interfaces</h3>
+            <div class="bench-head-sub">A single 4B autoregressive decoder unifies VQA, spatial reasoning, action planning, and tool-calling code generation</div>
+          </div>
+        </div>
+        <a class="arch-fig enlarge" href="assets/figures/architecture-en.svg" aria-label="Click to enlarge ZDTaichu5.1-4B model architecture">
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/figures/architecture-compact-en.svg" width="360" height="380">
+            <img src="assets/figures/architecture-en.svg" width="900" height="469" alt="ZDTaichu5.1-4B model architecture: C-RADIOv4-H vision encoder, Pixel Shuffle + MLP projector, and 4B decision decoder." loading="lazy">
+          </picture>
+        </a>
+        <dl class="arch-specs">
+          <div class="spec-box"><dt>Vision Encoder</dt><dd>C-RADIOv4-H extracts high-resolution image and short-term motion features.</dd></div>
+          <div class="spec-box"><dt>Cross-Modal Alignment</dt><dd>Pixel Shuffle compresses visual tokens; an MLP projects them into language space.</dd></div>
+          <div class="spec-box"><dt>Multimodal Decoder</dt><dd>4B decoder with M-RoPE jointly models spatial-temporal positions, instructions, and tools.</dd></div>
+          <div class="spec-box"><dt>PyRUA Harness</dt><dd>Executes generated code via VLA skills or direct EEF control, closing the visual feedback loop.</dd></div>
+        </dl>
+      </div>
+
+      <div class="tech-grid">
+        <article class="tech-card">
+          <span class="tech-eyebrow">PILLAR 01</span>
+          <h3>Code Policies &amp; Closed-Loop Replanning</h3>
+          <p>Under Code as Policy, subgoals, action sequences, and branches are expressed as executable programs—composing grasp, translate, rotate, and place in a single call to slash inference turns and output tokens.</p>
+          <pre class="loop-flow"><span class="cm"># Verify subgoals &amp; recover from execution failures</span>
+<span class="kw">if not</span> object_moves_with_gripper(obs):
+    replan_grasp(estimate_pose(obs))   <span class="cm"># Slip → re-grasp</span>
+<span class="kw">elif</span> insertion_blocked(state):
+    retract_and_realign_eef(delta_pose) <span class="cm"># Jam → realign</span></pre>
+        </article>
+
+        <article class="tech-card">
+          <span class="tech-eyebrow">PILLAR 02</span>
+          <h3>Experience-Driven Self-Improvement</h3>
+          <p>On long-tail tasks where strong models succeed under 10% of the time, we align observations, code, and simulator feedback at atomic-action granularity to harvest high-value supervision:</p>
+          <ul class="tech-list">
+            <li><strong>Recovery demonstrations</strong>: Resume after an error or restore the prior state to replan, retaining only simulator-verified completions.</li>
+            <li><strong>Subgoal demonstrations</strong>: Extract completed segments and relabel goals from simulator state (e.g., lifting a shoe &gt; 5 cm in shoe packing).</li>
+          </ul>
+        </article>
+
+        <article class="tech-card">
+          <span class="tech-eyebrow">PILLAR 03</span>
+          <h3>Joint Training Across Environments</h3>
+          <p>A shared RUA interface abstracts translation, rotation, and grasping across embodiments to jointly train one weight set across all four simulators:</p>
+          <ul class="tech-list">
+            <li><strong>Four-suite coverage</strong>: LIBERO-PRO (single-arm robustness), RoboTwin 2.0 (bimanual coordination), RoboCasa365 (household long-horizon), and RoboDojo (memory &amp; open instructions).</li>
+            <li><strong>Balanced post-training mix</strong>: Co-tuned across spatial perception, embodied understanding, code generation, and manipulation to preserve general vision performance.</li>
+          </ul>
+        </article>
+
+        <article class="tech-card">
+          <span class="tech-eyebrow">PILLAR 04</span>
+          <h3>Online RL for Long-Horizon Decisions</h3>
+          <p>We apply dynamic-curriculum online RL to the planning and tool-calling VLM in PyRUA to overcome sparse rewards and long-horizon credit assignment:</p>
+          <ul class="tech-list">
+            <li><strong>Process rewards &amp; success replay</strong>: Combines terminal rewards with stronger-model milestone evaluation; replays past successes on all-fail groups while capping negative feedback weight.</li>
+            <li><strong>Adaptive control switching</strong>: When a closed gripper fails to move the object, the policy switches from LingBot-VLA grasping to direct EEF adjustment and retries.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Open-Source Ecosystem -->
+    <section id="ecosystem">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">05 · Open-Source Ecosystem</span>
+          <h2>Open-Source Ecosystem<a href="#ecosystem" aria-label="Open-Source Ecosystem">#</a></h2>
+        </div>
+      </div>
+      <p class="sec-lead">We release the complete ZDTaichu5.1-4B stack—model weights, SFT &amp; RL training code, evaluation harnesses, and selected RUA SFT trajectories and RL datasets.</p>
+
+      <div class="eco-grid">
+        <div class="eco-card">
+          <div>
+            <div class="eco-top"><span class="eco-tag">GitHub · Code &amp; Harness</span><a href="https://github.com/Taichu-AI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">Open repo ↗</a></div>
+            <h3>Taichu-AI / ZDTaichu5.1-4B</h3>
+            <p>Full MS-SWIFT SFT adaptation, asynchronous verl + Megatron RL pipeline, and 4-suite simulation evaluation harnesses (real-robot scripts coming soon).</p>
+          </div>
+          <div class="eco-cmd">
+            <code>git clone https://github.com/Taichu-AI/ZDTaichu5.1-4B.git</code>
+            <button type="button" class="copy-mini" data-copy-text="git clone https://github.com/Taichu-AI/ZDTaichu5.1-4B.git">Copy</button>
+          </div>
+        </div>
+
+        <div class="eco-card">
+          <div>
+            <div class="eco-top"><span class="eco-tag">Hugging Face · Model</span><a href="https://huggingface.co/TaichuAI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">View model ↗</a></div>
+            <h3>TaichuAI / ZDTaichu5.1-4B</h3>
+            <p>Open 4B multimodal embodied foundation weights supporting text, multi-image, and video inputs across VQA and robot control.</p>
+          </div>
+          <div class="eco-cmd">
+            <code>hf download TaichuAI/ZDTaichu5.1-4B</code>
+            <button type="button" class="copy-mini" data-copy-text="hf download TaichuAI/ZDTaichu5.1-4B">Copy</button>
+          </div>
+        </div>
+
+        <div class="eco-card">
+          <div>
+            <div class="eco-top"><span class="eco-tag">Hugging Face · SFT Data</span><a href="https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT" target="_blank" rel="noopener noreferrer">View dataset ↗</a></div>
+            <h3>TaichuAI / ZDTaichu5.1-RUA-SFT</h3>
+            <p>24K+ turn-reviewed simulation trajectories across LIBERO, RoboCasa, RoboTwin, and RoboDojo with turn-level supervision labels.</p>
+          </div>
+          <div class="eco-cmd">
+            <code>hf download TaichuAI/ZDTaichu5.1-RUA-SFT --repo-type dataset</code>
+            <button type="button" class="copy-mini" data-copy-text="hf download TaichuAI/ZDTaichu5.1-RUA-SFT --repo-type dataset">Copy</button>
+          </div>
+        </div>
+
+        <div class="eco-card">
+          <div>
+            <div class="eco-top"><span class="eco-tag">Hugging Face · RL Data</span><a href="https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-RL" target="_blank" rel="noopener noreferrer">View dataset ↗</a></div>
+            <h3>TaichuAI / ZDTaichu5.1-RUA-RL</h3>
+            <p>11K+ curated LIBERO and RoboTwin training and validation environment start manifests ready for online RL rollouts.</p>
+          </div>
+          <div class="eco-cmd">
+            <code>hf download TaichuAI/ZDTaichu5.1-RUA-RL --repo-type dataset</code>
+            <button type="button" class="copy-mini" data-copy-text="hf download TaichuAI/ZDTaichu5.1-RUA-RL --repo-type dataset">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Citation -->
+    <section id="citation">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">06 · Citation</span>
+          <h2>Citation<a href="#citation" aria-label="Citation">#</a></h2>
+        </div>
+      </div>
+      <div class="snippet">
+        <div class="snippet-head">
+          <span>BibTeX</span>
+          <button type="button" class="text-btn" data-copy="bibtex">Copy citation</button>
+        </div>
+        <pre><code id="bibtex">@misc{zdtaichu51_4b,
+  title  = {{ZDTaichu5.1-4B}: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action},
+  author = {{ZDTaichu Team}},
+  year   = {2026},
+  url    = {https://taichu-ai.github.io/ZDTaichu5.1-4B},
+  note   = {ZDTaichu Blog}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 ZDTaichu Team · Taichu-AI</div>
+    <div class="foot-links">
+      <a href="https://github.com/Taichu-AI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://huggingface.co/TaichuAI" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+      <a href="zh.html" lang="zh-CN">简体中文</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</div>
+
+<dialog id="viewer" aria-label="Figure viewer">
+  <div class="viewer-bar">
+    <button type="button" id="zoom" data-fit="Fit">Zoom in</button>
+    <a download>Download SVG ↓</a>
+    <button type="button" id="close">Close ×</button>
+  </div>
+  <div class="pan"><img alt=""></div>
+</dialog>
+<div class="toast" role="status" hidden></div>
+</body>
+</html>

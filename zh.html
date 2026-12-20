@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcfcfd">
+<title>ZDTaichu5.1-4B · 面向物理世界理解与长程具身行动的多模态具身基座模型</title>
+<meta name="description" content="紫东太初 ZDTaichu5.1-4B 开源 4B 多模态具身基座模型：真机操作演示、系统基准评测、核心技术与完整开源生态。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ZDTaichu5.1-4B · 面向物理世界理解与长程具身行动的多模态具身基座模型">
+<meta property="og:description" content="4B 参数越级突破：LIBERO-PRO 85.0%、通用多模态 71.06、具身 5 项均分 64.57 登顶第一。">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="icon" type="image/png" href="assets/taichu-logo.png">
+<link rel="stylesheet" href="assets/blog.css">
+<script defer src="data/benchmarks.js"></script>
+<script defer src="assets/blog.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#article">跳到正文</a>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <img src="assets/taichu-logo.png" width="32" height="32" alt="">
+      <span>ZDTaichu</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">Research Blog</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#benchmarks">基准评测</a>
+      <a href="#real-world">真机演示</a>
+      <a href="#technology">核心技术</a>
+      <a href="#ecosystem">开源生态</a>
+      <a href="#citation">引用</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="share" class="icon-btn" title="复制链接" aria-label="复制链接">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 13.8a4.7 4.7 0 0 0 7 0l3-3a4.8 4.8 0 0 0-6.8-6.8l-1.7 1.7M14 10.2a4.7 4.7 0 0 0-7 0l-3 3a4.8 4.8 0 0 0 6.8 6.8l1.7-1.7"/></svg>
+      </button>
+      <a id="language" href="index.html" lang="en">English</a>
+      <button id="menu" class="icon-btn" aria-label="本文目录">
+        <svg width="19" height="19" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6H19M3 11H19M3 16H19"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+
+<aside id="contents" aria-label="本文目录">
+  <button class="dismiss" aria-label="关闭">×</button>
+  <div class="toc-title">On This Page</div>
+  <a href="#overview">模型概览</a>
+  <a href="#benchmarks">基准评测总览</a>
+  <a href="#real-world">真机操作演示</a>
+  <a href="#technology">核心技术</a>
+  <a href="#ecosystem">开源生态</a>
+  <a href="#citation">引用本文</a>
+  <a class="to-top" href="#top">返回顶部 ↑</a>
+</aside>
+
+<div class="page">
+  <!-- Hero Masthead -->
+  <header class="hero">
+    <img class="hero-photo" src="assets/robot.jpg" width="1380" height="912" alt="双臂机器人手持移液器" fetchpriority="high">
+    <div class="hero-inner">
+      <div class="hero-badge">OPEN RELEASE · 4B MULTIMODAL EMBODIED FOUNDATION MODEL</div>
+      <h1>ZDTaichu5.1-4B</h1>
+      <p class="hero-sub">面向物理世界理解与长程具身行动的多模态具身基座模型——以 4B 参数实现跨环境精细操作、闭环失败恢复与越级多模态空间推理。</p>
+      <div class="hero-links">
+        <a class="btn-pill primary" href="https://github.com/Taichu-AI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>
+          GitHub Code
+        </a>
+        <a class="btn-pill ghost" href="https://huggingface.co/TaichuAI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">Model Weights ↗</a>
+        <a class="btn-pill ghost" href="https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT" target="_blank" rel="noopener noreferrer">SFT Dataset ↗</a>
+        <a class="btn-pill ghost" href="https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-RL" target="_blank" rel="noopener noreferrer">RL Dataset ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="article">
+    <!-- Section 1: Overview -->
+    <section id="overview">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">01 · Overview</span>
+          <h2>模型概览<a href="#overview" aria-label="模型概览">#</a></h2>
+        </div>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-prose">
+          <p>我们发布并开源 <strong>ZDTaichu5.1-4B</strong>，一款面向通用多模态理解、物理世界空间推理与长程具身行动的 4B 多模态具身基座模型。</p>
+          <p>在保持紧凑 4B 参数规模的前提下，模型将多视角空间理解、长程任务规划、具身代码生成（Code as Policy）与闭环失败恢复深度融合，既支持通过执行框架（Harness）调用 VLA 工具，也支持直接末端控制（Direct EEF Control），打通从仿真到真机的完整行动闭环。</p>
+        </div>
+
+        <div class="overview-subhead">核心能力</div>
+        <div class="cap-list">
+          <div class="cap-item">
+            <span class="cap-num">01</span>
+            <div><strong>多视角空间推理</strong><span>从多视角图像与视频中估计物体位姿，持续跟踪操作过程中的几何与状态变化。</span></div>
+          </div>
+          <div class="cap-item">
+            <span class="cap-num">02</span>
+            <div><strong>长程规划与闭环纠错</strong><span>将复杂指令拆解为子目标，记忆已完成步骤，依据执行反馈实时重规划与失败恢复。</span></div>
+          </div>
+          <div class="cap-item">
+            <span class="cap-num">03</span>
+            <div><strong>跨本体仿真与真机操作</strong><span>一套 4B 权重覆盖四大仿真基准，并支持配备夹爪或灵巧手的真机双臂协作。</span></div>
+          </div>
+          <div class="cap-item">
+            <span class="cap-num">04</span>
+            <div><strong>通用多模态与 OCR</strong><span>在数学推理、图表问答、真实场景视觉问答与 OCR 任务上维持高水平通用能力。</span></div>
+          </div>
+        </div>
+
+        <div class="overview-subhead">模型亮点</div>
+        <div class="hl-list">
+          <div class="hl-item">
+            <div class="hl-head">
+              <strong>长程具身操作</strong>
+              <span class="chip-pos">直接末端控制 83.10%</span>
+            </div>
+            <p>含 VLA 工具时 LIBERO-PRO 达 <b>85.00%</b>、RoboTwin 2.0 达 <b>64.00%</b>；在<b>直接末端控制</b>设定下四项仿真基准全面超越 27B 开源基线，并在 LIBERO-PRO 反超 GPT-6 Astra。</p>
+          </div>
+          <div class="hl-item">
+            <div class="hl-head">
+              <strong>通用视觉与空间推理</strong>
+              <span class="chip-pos">14 项均分 71.06</span>
+            </div>
+            <p>在 14 项通用视觉与空间基准上 13/14 项领先同规模 Qwen3.5-4B，整体均分超越 Gemma-4-31B（66.13）、ZDTaichu5.0-9B（69.36）、GPT-6-Luna（69.27）与 Gemini-4-Hydrogen（70.02）。</p>
+          </div>
+          <div class="hl-item">
+            <div class="hl-head">
+              <strong>具身基座横向领先</strong>
+              <span class="chip-pos">5 项均分 64.57 · #1</span>
+            </div>
+            <p>在 RoboSpatial-Home、VSI-Bench、ViewSpatial、ERQA 与 CV-Bench 5 项主流具身空间基准中位列第一，以 4B 规模领先 Cosmos3 Nano 及多款 7B–8B 具身模型。</p>
+          </div>
+          <div class="hl-item">
+            <div class="hl-head">
+              <strong>RoboDojo 专项表现与全链路开源</strong>
+              <span class="chip-pos">Score 38.77 · SR 34.17%</span>
+            </div>
+            <p>4B 专项版在 RoboDojo 取得 <b>38.77</b> 完成度，领先 GPT-6 Astra (direct control) +9.80；我们同步开源 ZDTaichu5.1-4B 通用基座权重、SFT/RL 训练代码、评测 Harness 与含 RoboDojo 在内的 RUA 数据集。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Benchmark Dashboard -->
+    <section id="benchmarks">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">02 · Benchmarks</span>
+          <h2>基准评测<a href="#benchmarks" aria-label="基准评测">#</a></h2>
+        </div>
+      </div>
+      <p class="sec-lead">我们从<strong>具身操作能力</strong>（涵盖含 VLA 工具、直接末端控制与 RoboDojo 专项版）、<strong>通用多模态与空间推理（14 项）</strong>以及<strong>具身基座横向对比（5 项）</strong>三个维度开展系统评测。</p>
+
+      <!-- 2.1 Embodied Manipulation 3-in-1 -->
+      <div class="bench-block" id="manip-panel">
+        <div class="bench-head">
+          <div>
+            <h3>2.1 具身操作能力评测</h3>
+            <div class="bench-head-sub">覆盖 LIBERO-PRO、RoboTwin 2.0、RoboCasa365 与 RoboDojo 四大仿真环境</div>
+          </div>
+          <div class="ctrl-group">
+            <div class="seg-tabs" id="manip-tabs" role="tablist" aria-label="具身操作评测模式">
+              <button type="button" role="tab" data-tab="full" aria-selected="true">含 VLA 工具</button>
+              <button type="button" role="tab" data-tab="novla" aria-selected="false">直接末端控制</button>
+              <button type="button" role="tab" data-tab="robodojo" aria-selected="false">RoboDojo 专项版</button>
+            </div>
+            <button type="button" class="dl-btn" id="manip-dl">CSV ↓</button>
+          </div>
+        </div>
+        <div class="callout" id="manip-callout"></div>
+        <div class="chart-box">
+          <div class="chart-legend" id="manip-legend"></div>
+          <div class="chart-svg-wrap" id="manip-svg"></div>
+        </div>
+        <div id="manip-table"></div>
+      </div>
+
+      <!-- 2.2 General Vision & Spatial Reasoning -->
+      <div class="bench-block" id="vision-panel">
+        <div class="bench-head">
+          <div>
+            <h3>2.2 通用视觉与空间推理（14 项）</h3>
+            <div class="bench-head-sub">覆盖通用视觉、多模态推理、基础空间感知、复杂空间推理与具身场景理解五大类别</div>
+          </div>
+          <button type="button" class="dl-btn" id="vision-dl">CSV ↓</button>
+        </div>
+        <div class="callout" id="vision-callout"></div>
+        <div id="vision-table"></div>
+      </div>
+
+      <!-- 2.3 Embodied Models Head-to-Head -->
+      <div class="bench-block" id="embodied-panel">
+        <div class="bench-head">
+          <div>
+            <h3>2.3 具身基座模型横向对比（5 项空间与具身基准）</h3>
+            <div class="bench-head-sub">点击左侧任意对比模型，右侧实时查看 5 项分项得分与领先幅度</div>
+          </div>
+          <button type="button" class="dl-btn" id="emb-dl">CSV ↓</button>
+        </div>
+        <div class="callout" id="embodied-callout"></div>
+        <div class="embodied-split">
+          <div class="emb-rank-list" id="emb-rank-list"></div>
+          <div class="emb-detail-card" id="emb-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Real-World Showcase -->
+    <section id="real-world">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">03 · Real-World Deployment</span>
+          <h2>真机操作演示<a href="#real-world" aria-label="真机操作演示">#</a></h2>
+        </div>
+      </div>
+      <p class="sec-lead">借助统一执行框架（Harness），ZDTaichu5.1-4B 可直接驱动配备双臂夹爪或灵巧手的实体机器人，完成多步骤精细移液、开合瓶盖与七巧板长程拼接等真实物理世界任务。</p>
+
+      <div class="video-toolbar">
+        <div class="seg-tabs" id="video-tabs" role="tablist" aria-label="选择真机视频">
+          <button type="button" role="tab" aria-selected="true" aria-controls="vid-panel-0">01 双臂夹爪 · 离心管与移液</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="vid-panel-1">02 灵巧手 · 精细移液</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="vid-panel-2">03 长程组装 · 七巧板小猫</button>
+        </div>
+        <div class="video-controls">
+          <label><input type="checkbox" id="autoplay"> 连续播放</label>
+          <button type="button" id="expand" class="text-btn" data-less="收起为单个视图">展开全部视频</button>
+        </div>
+      </div>
+
+      <div id="recordings">
+        <div id="vid-panel-0">
+          <article class="video-card">
+            <div class="video-card-head">
+              <h3 id="title-tube">离心管放置与双臂协同移液</h3>
+              <div class="video-meta">
+                <button class="jump-btn" type="button" data-seconds="36">全程回放 <b>00:36</b></button>
+                <span class="dur-pill">00:58</span>
+              </div>
+            </div>
+            <div class="player">
+              <video id="video-tube" aria-labelledby="title-tube" width="1920" height="1080" controls playsinline muted preload="none" poster="assets/videos/tube.jpg" src="assets/videos/tube.mp4">
+                <a href="assets/videos/tube.mp4">观看视频</a>
+              </video>
+              <button class="start-video" type="button" aria-label="播放 · 离心管放置与移液">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.75Q7 3 8.5 4L20 11Q21.4 12 20 13L8.5 20Q7 21 7 19.25Z"/></svg>
+              </button>
+            </div>
+            <div class="video-card-foot">
+              <span>单组双臂夹爪完成扶正插管、一臂稳持滴管另一臂按压吸排液、以及依次旋盖的完整长程序列。</span>
+              <span class="video-tag">Dual Grippers · Multi-Stage</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="vid-panel-1" hidden>
+          <article class="video-card">
+            <div class="video-card-head">
+              <h3 id="title-hand">灵巧手协同移液</h3>
+              <div class="video-meta">
+                <button class="jump-btn" type="button" data-seconds="36">全程回放 <b>00:36</b></button>
+                <span class="dur-pill">00:58</span>
+              </div>
+            </div>
+            <div class="player">
+              <video id="video-hand" aria-labelledby="title-hand" width="1920" height="1080" controls playsinline muted preload="none" poster="assets/videos/hand.jpg" src="assets/videos/hand.mp4">
+                <a href="assets/videos/hand.mp4">观看视频</a>
+              </video>
+              <button class="start-video" type="button" aria-label="播放 · 灵巧手移液">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.75Q7 3 8.5 4L20 11Q21.4 12 20 13L8.5 20Q7 21 7 19.25Z"/></svg>
+              </button>
+            </div>
+            <div class="video-card-foot">
+              <span>右手全程稳定持握移液器连续转移三支试管，左手独立完成开盖与回盖，展示高精度双手灵巧分工。</span>
+              <span class="video-tag">Dexterous Hands · Fine Control</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="vid-panel-2" hidden>
+          <article class="video-card">
+            <div class="video-card-head">
+              <h3 id="title-tangram">七巧板小猫长程拼接</h3>
+              <div class="video-meta">
+                <button class="jump-btn" type="button" data-seconds="50">全程回放 <b>00:50</b></button>
+                <span class="dur-pill">01:18</span>
+              </div>
+            </div>
+            <div class="player">
+              <video id="video-tangram" aria-labelledby="title-tangram" width="1920" height="1080" controls playsinline muted preload="none" poster="assets/videos/tangram.jpg" src="assets/videos/tangram.mp4">
+                <a href="assets/videos/tangram.mp4">观看视频</a>
+              </video>
+              <button class="start-video" type="button" aria-label="播放 · 七巧板小猫">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7 4.75Q7 3 8.5 4L20 11Q21.4 12 20 13L8.5 20Q7 21 7 19.25Z"/></svg>
+              </button>
+            </div>
+            <div class="video-card-foot">
+              <span>连续完成 7 块不同几何拼片的位姿估计、旋转对齐与无碰撞摆放，验证长程空间记忆与几何精度。</span>
+              <span class="video-tag">7-Step Spatial Assembly</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Core Technologies -->
+    <section id="technology">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">04 · Core Technologies</span>
+          <h2>核心技术<a href="#technology" aria-label="核心技术">#</a></h2>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="bench-head" style="margin-bottom:14px">
+          <div>
+            <h3>模型架构与机器人执行接口</h3>
+            <div class="bench-head-sub">单一 4B 自回归决策解码器统一处理通用问答、空间推理、动作规划与可执行代码生成</div>
+          </div>
+        </div>
+        <a class="arch-fig enlarge" href="assets/figures/architecture-zh.svg" aria-label="点击放大查看 ZDTaichu5.1-4B 模型架构图">
+          <picture>
+            <source media="(max-width: 640px)" srcset="assets/figures/architecture-compact-zh.svg" width="360" height="362">
+            <img src="assets/figures/architecture-zh.svg" width="900" height="469" alt="ZDTaichu5.1-4B 模型架构：图像与视频经 C-RADIOv4-H 视觉编码器和 Pixel Shuffle + MLP 对齐后，与文本词元共同输入 4B 决策解码器。" loading="lazy">
+          </picture>
+        </a>
+        <dl class="arch-specs">
+          <div class="spec-box"><dt>视觉编码</dt><dd>采用 C-RADIOv4-H 提取高分辨图像与短时视频表征。</dd></div>
+          <div class="spec-box"><dt>跨模态对齐</dt><dd>Pixel Shuffle 压缩视觉词元，经 MLP 映射至语言嵌入空间。</dd></div>
+          <div class="spec-box"><dt>多模态解码</dt><dd>4B 解码器结合 M-RoPE 联合建模时空位置、任务指令与工具定义。</dd></div>
+          <div class="spec-box"><dt>PyRUA 执行接口</dt><dd>代码调用 VLA 技能或直接控制末端执行器，实时回传观测构成闭环。</dd></div>
+        </dl>
+      </div>
+
+      <div class="tech-grid">
+        <article class="tech-card">
+          <span class="tech-eyebrow">PILLAR 01</span>
+          <h3>代码策略与闭环重规划</h3>
+          <p>在 Code as Policy 框架下，模型将子目标、动作序列与条件分支显式编码为可执行程序：单次推理即可编排抓取、平移、旋转与放置，显著降低调用次数与输出开销。</p>
+          <pre class="loop-flow"><span class="cm"># 关键动作后自动校验与失败恢复</span>
+<span class="kw">if not</span> object_moves_with_gripper(obs):
+    replan_grasp(estimate_pose(obs))   <span class="cm"># 滑落 → 重新抓取</span>
+<span class="kw">elif</span> insertion_blocked(state):
+    retract_and_realign_eef(delta_pose) <span class="cm"># 受阻 → 回撤对准</span></pre>
+        </article>
+
+        <article class="tech-card">
+          <span class="tech-eyebrow">PILLAR 02</span>
+          <h3>经验驱动的自提升</h3>
+          <p>针对强模型成功率低于 10% 的长尾任务，以原子动作为粒度对齐视觉观测、代码与环境反馈，从失败轨迹中高效挖掘高质量监督信号：</p>
+          <ul class="tech-list">
+            <li><strong>纠偏示范（Recovery）</strong>：保留原目标，从出错状态继续恢复或回滚重规划，仅保留经仿真验证最终成功的轨迹。</li>
+            <li><strong>子目标示范（Subgoal）</strong>：依据仿真状态重标已完成片段（如鞋类装箱中抬升超过 5 cm 即独立作为抓取抬升示范）。</li>
+          </ul>
+        </article>
+
+        <article class="tech-card">
+          <span class="tech-eyebrow">PILLAR 03</span>
+          <h3>多环境联合训练</h3>
+          <p>通过统一的 RUA 接口将移动、旋转、抓取封装为跨本体共享原子动作，同一套权重联合数据配比融合训练四大环境：</p>
+          <ul class="tech-list">
+            <li><strong>四大仿真协同</strong>：LIBERO-PRO（单臂鲁棒）、RoboTwin 2.0（双臂协作）、RoboCasa365（家居长程）与 RoboDojo（泛化/记忆/开放指令）。</li>
+            <li><strong>能力无损平衡</strong>：联合调节空间感知、具身理解、长程代码与操作数据比例，学好控制同时保持通用多模态实力。</li>
+          </ul>
+        </article>
+
+        <article class="tech-card">
+          <span class="tech-eyebrow">PILLAR 04</span>
+          <h3>面向长程决策的具身在线强化学习</h3>
+          <p>对 PyRUA 规划与工具调用 VLM 实施动态课程在线 RL，攻克长程任务奖励稀疏与信用分配难题：</p>
+          <ul class="tech-list">
+            <li><strong>过程奖励 + 成功回放</strong>：结合终局奖励与强模型里程碑过程评估；同组全失败时回放历史成功轨迹并限制负反馈权重，防止训练坍缩。</li>
+            <li><strong>控制方式自适应切换</strong>：检测夹爪闭合后物体未随动时，自主从 LingBot-VLA 抓取切换至直接 EEF 控制微调位姿重试。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Open-Source Ecosystem -->
+    <section id="ecosystem">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">05 · Open-Source Ecosystem</span>
+          <h2>开源生态与资源获取<a href="#ecosystem" aria-label="开源生态与资源获取">#</a></h2>
+        </div>
+      </div>
+      <p class="sec-lead">我们同步开放 ZDTaichu5.1-4B 的模型权重、训练与评测代码框架，以及配套的部分 RUA SFT 仿真轨迹与 RL 数据集。</p>
+
+      <div class="eco-grid">
+        <div class="eco-card">
+          <div>
+            <div class="eco-top"><span class="eco-tag">GitHub · Code &amp; Harness</span><a href="https://github.com/Taichu-AI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">访问仓库 ↗</a></div>
+            <h3>Taichu-AI / ZDTaichu5.1-4B</h3>
+            <p>完整开源 SFT（MS-SWIFT）、异步 RL（verl + Megatron）训练适配以及四大仿真评测 Harness（真机部署脚本即将开源）。</p>
+          </div>
+          <div class="eco-cmd">
+            <code>git clone https://github.com/Taichu-AI/ZDTaichu5.1-4B.git</code>
+            <button type="button" class="copy-mini" data-copy-text="git clone https://github.com/Taichu-AI/ZDTaichu5.1-4B.git">复制</button>
+          </div>
+        </div>
+
+        <div class="eco-card">
+          <div>
+            <div class="eco-top"><span class="eco-tag">Hugging Face · Model</span><a href="https://huggingface.co/TaichuAI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">查看模型 ↗</a></div>
+            <h3>TaichuAI / ZDTaichu5.1-4B</h3>
+            <p>4B 多模态具身基座模型开源权重，支持文本、多图与视频输入，可直接部署于通用多模态评测与 RUA 具身执行。</p>
+          </div>
+          <div class="eco-cmd">
+            <code>hf download TaichuAI/ZDTaichu5.1-4B</code>
+            <button type="button" class="copy-mini" data-copy-text="hf download TaichuAI/ZDTaichu5.1-4B">复制</button>
+          </div>
+        </div>
+
+        <div class="eco-card">
+          <div>
+            <div class="eco-top"><span class="eco-tag">Hugging Face · SFT Data</span><a href="https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT" target="_blank" rel="noopener noreferrer">查看数据 ↗</a></div>
+            <h3>TaichuAI / ZDTaichu5.1-RUA-SFT</h3>
+            <p>覆盖 LIBERO、RoboCasa、RoboTwin 与 RoboDojo 的 24K+ 条仿真轨迹（含成功与失败恢复轨迹及轮次级监督标签）。</p>
+          </div>
+          <div class="eco-cmd">
+            <code>hf download TaichuAI/ZDTaichu5.1-RUA-SFT --repo-type dataset</code>
+            <button type="button" class="copy-mini" data-copy-text="hf download TaichuAI/ZDTaichu5.1-RUA-SFT --repo-type dataset">复制</button>
+          </div>
+        </div>
+
+        <div class="eco-card">
+          <div>
+            <div class="eco-top"><span class="eco-tag">Hugging Face · RL Data</span><a href="https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-RL" target="_blank" rel="noopener noreferrer">查看数据 ↗</a></div>
+            <h3>TaichuAI / ZDTaichu5.1-RUA-RL</h3>
+            <p>面向 LIBERO 与 RoboTwin 在线强化学习的 11K+ 条训练/验证环境起始状态清单（Start Manifests），可直接接入 RL 训练脚本。</p>
+          </div>
+          <div class="eco-cmd">
+            <code>hf download TaichuAI/ZDTaichu5.1-RUA-RL --repo-type dataset</code>
+            <button type="button" class="copy-mini" data-copy-text="hf download TaichuAI/ZDTaichu5.1-RUA-RL --repo-type dataset">复制</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Citation -->
+    <section id="citation">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">06 · Citation</span>
+          <h2>引用本文<a href="#citation" aria-label="引用本文">#</a></h2>
+        </div>
+      </div>
+      <div class="snippet">
+        <div class="snippet-head">
+          <span>BibTeX</span>
+          <button type="button" class="text-btn" data-copy="bibtex">复制引用</button>
+        </div>
+        <pre><code id="bibtex">@misc{zdtaichu51_4b,
+  title  = {{ZDTaichu5.1-4B}: A Multimodal Foundation Model for Physical World Understanding and Long-Horizon Embodied Action},
+  author = {{ZDTaichu Team}},
+  year   = {2026},
+  url    = {https://taichu-ai.github.io/ZDTaichu5.1-4B},
+  note   = {ZDTaichu Blog}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 ZDTaichu Team · Taichu-AI</div>
+    <div class="foot-links">
+      <a href="https://github.com/Taichu-AI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://huggingface.co/TaichuAI" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+      <a href="index.html" lang="en">English</a>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </footer>
+</div>
+
+<dialog id="viewer" aria-label="查看原图">
+  <div class="viewer-bar">
+    <button type="button" id="zoom" data-fit="适合窗口">放大查看</button>
+    <a download>下载 SVG ↓</a>
+    <button type="button" id="close">关闭 ×</button>
+  </div>
+  <div class="pan"><img alt=""></div>
+</dialog>
+<div class="toast" role="status" hidden></div>
+</body>
+</html>

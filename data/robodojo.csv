@@ -1,0 +1,8 @@
+Model,Completion score,Success rate (%)
+Fable 5.2,64.90,
+Opus 5.5,39.40,
+ZDTaichu5.1-4B (RoboDojo specialist),38.77,34.17
+SenseNova-RoboRSI-27B*,34.70,
+GPT-6 Astra,28.97,22.48
+Fast RUA-27B,6.39,4.00
+PEAR-27B,5.50,

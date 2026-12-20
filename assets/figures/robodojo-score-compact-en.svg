@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 436" width="360" height="436" role="img">
+<title>Task completion score</title><rect width="100%" height="100%" fill="white"/>
+<g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft Yahei, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="14" y="29" font-size="17" fill="#292339" font-weight="650" text-anchor="start">RoboDojo  ·  Completion score</text>
+<text x="14" y="66" font-size="13.5" fill="#292339" font-weight="450" text-anchor="start">Fable 5.2</text>
+<text x="346" y="66" font-size="13.5" fill="#292339" font-weight="650" text-anchor="end">64.90</text>
+<rect x="14" y="75" width="332" height="10" rx="3" fill="#f3f1fa"/>
+<rect x="14" y="75" width="307.81" height="10" rx="3" fill="#c6badd"/>
+<text x="14" y="119" font-size="13.5" fill="#292339" font-weight="450" text-anchor="start">Opus 5.5</text>
+<text x="346" y="119" font-size="13.5" fill="#292339" font-weight="650" text-anchor="end">39.40</text>
+<rect x="14" y="128" width="332" height="10" rx="3" fill="#f3f1fa"/>
+<rect x="14" y="128" width="186.87" height="10" rx="3" fill="#c6badd"/>
+<text x="14" y="172" font-size="13.5" fill="#7750d3" font-weight="650" text-anchor="start">ZDTaichu5.1-4B (specialist)</text>
+<text x="346" y="172" font-size="13.5" fill="#7750d3" font-weight="650" text-anchor="end">38.77 / 34.17%</text>
+<rect x="14" y="181" width="332" height="10" rx="3" fill="#f3f1fa"/>
+<rect x="14" y="181" width="183.88" height="10" rx="3" fill="#7750d3"/>
+<text x="14" y="225" font-size="13.5" fill="#292339" font-weight="450" text-anchor="start">SenseNova-RoboRSI-27B*</text>
+<text x="346" y="225" font-size="13.5" fill="#292339" font-weight="650" text-anchor="end">34.70</text>
+<rect x="14" y="234" width="332" height="10" rx="3" fill="#f3f1fa"/>
+<rect x="14" y="234" width="164.58" height="10" rx="3" fill="#c6badd"/>
+<text x="14" y="278" font-size="13.5" fill="#292339" font-weight="450" text-anchor="start">GPT-6 Astra (direct control)</text>
+<text x="346" y="278" font-size="13.5" fill="#292339" font-weight="650" text-anchor="end">28.97 / 22.48%</text>
+<rect x="14" y="287" width="332" height="10" rx="3" fill="#f3f1fa"/>
+<rect x="14" y="287" width="137.40" height="10" rx="3" fill="#a797cd"/>
+<text x="14" y="331" font-size="13.5" fill="#292339" font-weight="450" text-anchor="start">Fast RUA-27B</text>
+<text x="346" y="331" font-size="13.5" fill="#292339" font-weight="650" text-anchor="end">6.39 / 4.00%</text>
+<rect x="14" y="340" width="332" height="10" rx="3" fill="#f3f1fa"/>
+<rect x="14" y="340" width="30.31" height="10" rx="3" fill="#c6badd"/>
+<text x="14" y="384" font-size="13.5" fill="#292339" font-weight="450" text-anchor="start">PEAR-27B</text>
+<text x="346" y="384" font-size="13.5" fill="#292339" font-weight="650" text-anchor="end">5.50</text>
+<rect x="14" y="393" width="332" height="10" rx="3" fill="#f3f1fa"/>
+<rect x="14" y="393" width="26.09" height="10" rx="3" fill="#c6badd"/>
+<text x="14" y="423" font-size="12" fill="#675e79" font-weight="400" text-anchor="start">0</text>
+<text x="346" y="423" font-size="12" fill="#675e79" font-weight="400" text-anchor="end">70</text>
+</g></svg>

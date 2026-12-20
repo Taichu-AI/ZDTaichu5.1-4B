@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 362" width="360" height="362" role="img">
+<title>ZDTaichu5.1-4B 模型架构</title><rect width="100%" height="100%" fill="white"/>
+<g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft Yahei, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="8" y="10" width="184" height="42" rx="8" fill="#f8f7fc" stroke="#ded9ea" stroke-width="1.2"/>
+<text x="100.0" y="35.93" font-size="14.5" fill="#292339" font-weight="630" text-anchor="middle">图像与视频</text>
+<rect x="204" y="10" width="148" height="42" rx="8" fill="#f8f7fc" stroke="#ded9ea" stroke-width="1.2"/>
+<text x="278.0" y="35.93" font-size="14.5" fill="#292339" font-weight="630" text-anchor="middle">文本与工具接口</text>
+<path d="M100 52 V71" stroke="#7750d3" stroke-width="1.7"/><path d="M100 76l-4.5 -8h9Z" fill="#7750d3"/>
+<path d="M278 52 V71" stroke="#7750d3" stroke-width="1.7"/><path d="M278 76l-4.5 -8h9Z" fill="#7750d3"/>
+<rect x="8" y="76" width="184" height="62" rx="8" fill="#f7f4ff" stroke="#cabbec" stroke-width="1.2"/>
+<text x="100.0" y="101.93" font-size="14.5" fill="#58349f" font-weight="630" text-anchor="middle">C-RADIOv4-H</text>
+<text x="100.0" y="122.93" font-size="13" fill="#675e79" font-weight="450" text-anchor="middle">视觉编码器</text>
+<rect x="204" y="76" width="148" height="62" rx="8" fill="#f7f4ff" stroke="#cabbec" stroke-width="1.2"/>
+<text x="278.0" y="101.93" font-size="14.5" fill="#58349f" font-weight="630" text-anchor="middle">文本分词器</text>
+<text x="278.0" y="122.93" font-size="13" fill="#675e79" font-weight="450" text-anchor="middle">指令与接口说明</text>
+<path d="M100 138 V157" stroke="#7750d3" stroke-width="1.7"/><path d="M100 162l-4.5 -8h9Z" fill="#7750d3"/>
+<rect x="8" y="162" width="184" height="62" rx="8" fill="#f7f4ff" stroke="#cabbec" stroke-width="1.2"/>
+<text x="100.0" y="187.93" font-size="14.5" fill="#58349f" font-weight="630" text-anchor="middle">Pixel Shuffle + MLP</text>
+<text x="100.0" y="208.93" font-size="13" fill="#675e79" font-weight="450" text-anchor="middle">跨模态对齐</text>
+<path d="M100 224 V243" stroke="#7750d3" stroke-width="1.7"/><path d="M100 248l-4.5 -8h9Z" fill="#7750d3"/>
+<path d="M278 138 V243" stroke="#7750d3" stroke-width="1.7"/><path d="M278 248l-4.5 -8h9Z" fill="#7750d3"/>
+<rect x="217" y="180" width="122" height="26" fill="white"/>
+<text x="278" y="198" font-size="13" fill="#675e79" font-weight="500" text-anchor="middle">文本词元</text>
+<rect x="8" y="248" width="344" height="56" rx="8" fill="#6440b5" stroke="#6440b5" stroke-width="1.2"/>
+<text x="180.0" y="281.44" font-size="16" fill="#ffffff" font-weight="630" text-anchor="middle">4B 认知决策解码器</text>
+<path d="M51 304 V322" stroke="#7750d3" stroke-width="1.7"/><path d="M51 327l-4.5 -8h9Z" fill="#7750d3"/>
+<text x="51" y="347" font-size="14" fill="#58349f" font-weight="600" text-anchor="middle">回答问题</text>
+<path d="M137 304 V322" stroke="#7750d3" stroke-width="1.7"/><path d="M137 327l-4.5 -8h9Z" fill="#7750d3"/>
+<text x="137" y="347" font-size="14" fill="#58349f" font-weight="600" text-anchor="middle">空间推理</text>
+<path d="M223 304 V322" stroke="#7750d3" stroke-width="1.7"/><path d="M223 327l-4.5 -8h9Z" fill="#7750d3"/>
+<text x="223" y="347" font-size="14" fill="#58349f" font-weight="600" text-anchor="middle">生成计划</text>
+<path d="M309 304 V322" stroke="#7750d3" stroke-width="1.7"/><path d="M309 327l-4.5 -8h9Z" fill="#7750d3"/>
+<text x="309" y="347" font-size="14" fill="#58349f" font-weight="600" text-anchor="middle">调用工具</text>
+</g></svg>

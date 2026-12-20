@@ -1,0 +1,8 @@
+Category,Model / execution setting,LIBERO-PRO (%),RoboTwin 2.0 (%),RoboCasa365 (%)
+General-purpose models,GPT-6 Astra,88.00,66.80,56.40
+General-purpose models,PyRUA-Lean Coder v0.1-4B,37.40,52.40,40.00
+Open-source models,Qwen3.5-4B,13.50,14.00,26.80
+Open-source models,Qwen3.5-27B,38.10,20.80,32.00
+Open-source models,Qwen3.8-Flash-Next,75.00,62.00,37.20
+Open-source models,DeepSeek-V4.1-Flash-1017,70.50,57.60,47.10
+Open-source models,ZDTaichu5.1-4B,85.00,64.00,46.80

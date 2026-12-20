@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 651 344" width="651" height="344" role="img">
+<title>跨环境操作表现</title><rect width="100%" height="100%" fill="white"/>
+<g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft Yahei, sans-serif" style="font-variant-numeric:tabular-nums">
+<path d="M36 306.00H651" stroke="#b8add9"/>
+<text x="28" y="310.0" font-size="12" fill="#605880" font-weight="400" text-anchor="end">0</text>
+<path d="M36 249.20H651" stroke="#e0daf6"/>
+<text x="28" y="253.2" font-size="12" fill="#605880" font-weight="400" text-anchor="end">20</text>
+<path d="M36 192.40H651" stroke="#e0daf6"/>
+<text x="28" y="196.4" font-size="12" fill="#605880" font-weight="400" text-anchor="end">40</text>
+<path d="M36 135.60H651" stroke="#e0daf6"/>
+<text x="28" y="139.6" font-size="12" fill="#605880" font-weight="400" text-anchor="end">60</text>
+<path d="M36 78.80H651" stroke="#e0daf6"/>
+<text x="28" y="82.8" font-size="12" fill="#605880" font-weight="400" text-anchor="end">80</text>
+<path d="M36 22.00H651" stroke="#e0daf6"/>
+<text x="28" y="26.0" font-size="12" fill="#605880" font-weight="400" text-anchor="end">100</text>
+<text x="138.5" y="331" font-size="15" fill="#211c3c" font-weight="700" text-anchor="middle">LIBERO-PRO</text>
+<g data-series="0"><title>ZDTaichu5.1-4B · LIBERO-PRO · 85.00</title>
+<rect x="52.50" y="64.600" width="28" height="241.400" fill="#5b21b6"/>
+<text x="66.5" y="58.60" font-size="12" fill="#5b1cc8" font-weight="700" text-anchor="middle">85.00</text>
+</g>
+<g data-series="1"><title>ZDTaichu5.1-4B (直接末端控制) · LIBERO-PRO · 83.10</title>
+<rect x="88.50" y="69.996" width="28" height="236.004" fill="#925ad7"/>
+<text x="102.5" y="64.00" font-size="12" fill="#5b1cc8" font-weight="700" text-anchor="middle">83.10</text>
+</g>
+<g data-series="2"><title>GPT-6 Astra · LIBERO-PRO · 88.00</title>
+<rect x="124.50" y="56.080" width="28" height="249.920" fill="#6859ac"/>
+<text x="138.5" y="50.08" font-size="12" fill="#211c3c" font-weight="500" text-anchor="middle">88.00</text>
+</g>
+<g data-series="3"><title>GPT-6 Astra (直接末端控制) · LIBERO-PRO · 82.00</title>
+<rect x="160.50" y="73.120" width="28" height="232.880" fill="#a49be5"/>
+<text x="174.5" y="67.12" font-size="12" fill="#211c3c" font-weight="500" text-anchor="middle">82.00</text>
+</g>
+<g data-series="4"><title>DeepSeek-V4.1-Flash-1017 · LIBERO-PRO · 70.50</title>
+<rect x="196.50" y="105.780" width="28" height="200.220" fill="#bd80d2"/>
+<text x="210.5" y="99.78" font-size="12" fill="#211c3c" font-weight="500" text-anchor="middle">70.50</text>
+</g>
+<text x="343.5" y="331" font-size="15" fill="#211c3c" font-weight="700" text-anchor="middle">RoboTwin 2.0</text>
+<g data-series="0"><title>ZDTaichu5.1-4B · RoboTwin 2.0 · 64.00</title>
+<rect x="257.50" y="124.240" width="28" height="181.760" fill="#5b21b6"/>
+<text x="271.5" y="118.24" font-size="12" fill="#5b1cc8" font-weight="700" text-anchor="middle">64.00</text>
+</g>
+<g data-series="1"><title>ZDTaichu5.1-4B (直接末端控制) · RoboTwin 2.0 · 41.60</title>
+<rect x="293.50" y="187.856" width="28" height="118.144" fill="#925ad7"/>
+<text x="307.5" y="181.86" font-size="12" fill="#5b1cc8" font-weight="700" text-anchor="middle">41.60</text>
+</g>
+<g data-series="2"><title>GPT-6 Astra · RoboTwin 2.0 · 66.80</title>
+<rect x="329.50" y="116.288" width="28" height="189.712" fill="#6859ac"/>
+<text x="343.5" y="110.29" font-size="12" fill="#211c3c" font-weight="500" text-anchor="middle">66.80</text>
+</g>
+<g data-series="3"><title>GPT-6 Astra (直接末端控制) · RoboTwin 2.0 · 66.40</title>
+<rect x="365.50" y="117.424" width="28" height="188.576" fill="#a49be5"/>
+<text x="379.5" y="111.42" font-size="12" fill="#211c3c" font-weight="500" text-anchor="middle">66.40</text>
+</g>
+<g data-series="4"><title>DeepSeek-V4.1-Flash-1017 · RoboTwin 2.0 · 57.60</title>
+<rect x="401.50" y="142.416" width="28" height="163.584" fill="#bd80d2"/>
+<text x="415.5" y="136.42" font-size="12" fill="#211c3c" font-weight="500" text-anchor="middle">57.60</text>
+</g>
+<text x="548.5" y="331" font-size="15" fill="#211c3c" font-weight="700" text-anchor="middle">RoboCasa365</text>
+<g data-series="0"><title>ZDTaichu5.1-4B · RoboCasa365 · 46.80</title>
+<rect x="462.50" y="173.088" width="28" height="132.912" fill="#5b21b6"/>
+<text x="476.5" y="167.09" font-size="12" fill="#5b1cc8" font-weight="700" text-anchor="middle">46.80</text>
+</g>
+<g data-series="1"><title>ZDTaichu5.1-4B (直接末端控制) · RoboCasa365 · 14.80</title>
+<rect x="498.50" y="263.968" width="28" height="42.032" fill="#925ad7"/>
+<text x="512.5" y="257.97" font-size="12" fill="#5b1cc8" font-weight="700" text-anchor="middle">14.80</text>
+</g>
+<g data-series="2"><title>GPT-6 Astra · RoboCasa365 · 56.40</title>
+<rect x="534.50" y="145.824" width="28" height="160.176" fill="#6859ac"/>
+<text x="548.5" y="139.82" font-size="12" fill="#211c3c" font-weight="500" text-anchor="middle">56.40</text>
+</g>
+<g data-series="3"><title>GPT-6 Astra (直接末端控制) · RoboCasa365 · 36.40</title>
+<rect x="570.50" y="202.624" width="28" height="103.376" fill="#a49be5"/>
+<text x="584.5" y="196.62" font-size="12" fill="#211c3c" font-weight="500" text-anchor="middle">36.40</text>
+</g>
+<g data-series="4"><title>DeepSeek-V4.1-Flash-1017 · RoboCasa365 · 47.10</title>
+<rect x="606.50" y="172.236" width="28" height="133.764" fill="#bd80d2"/>
+<text x="620.5" y="166.24" font-size="12" fill="#211c3c" font-weight="500" text-anchor="middle">47.10</text>
+</g>
+</g></svg>
