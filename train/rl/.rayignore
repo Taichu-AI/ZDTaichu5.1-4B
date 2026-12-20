@@ -1,0 +1,9 @@
+# Runtime code and the small published start manifests are shipped to Ray.
+/outputs/
+/examples/taichu/data/
+/build/
+**/.git/
+**/.ruff_cache/
+**/.pytest_cache/
+**/__pycache__/
+**/*.pyc

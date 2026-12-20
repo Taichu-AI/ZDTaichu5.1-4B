@@ -1,0 +1,16 @@
+{
+  "python": "/path/to/isolated/python",
+  "source": "/path/to/pinned/DA3-Streaming",
+  "checkpoint": "/path/to/DA3NESTED-GIANT-LARGE-1.1/model.safetensors",
+  "model_config": "/path/to/model/config.json",
+  "dependency_paths": [
+    "/path/to/optional/dependencies"
+  ],
+  "device": "cuda:0",
+  "threads": 4,
+  "timeout_s": 300,
+  "checkpoint_sha256": "8ebe871a022ed58d2fc8fdfb2ebdb31d57b60fe39611c849095851a7b7c6020c",
+  "api_sha256": "042ae8f6bfd1e5610100a585ebb00f8cbc3320f9aa9e03a07530fd4deda8d2d8",
+  "source_revision": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+  "cuda_visible_devices": "0"
+}

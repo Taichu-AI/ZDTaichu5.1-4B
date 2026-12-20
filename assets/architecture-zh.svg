@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 469" width="900" height="469" role="img">
+<title>ZDTaichu5.1-4B 模型架构</title><rect width="100%" height="100%" fill="white"/>
+<g font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft Yahei, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="18" y="18" width="276" height="68" rx="8" fill="#f8f7fc" stroke="#ded9ea" stroke-width="1.2"/>
+<text x="156.0" y="46.12" font-size="18" fill="#292339" font-weight="630" text-anchor="middle">图像</text>
+<text x="156.0" y="70.12" font-size="15" fill="#675e79" font-weight="450" text-anchor="middle">16 × 16 图像块</text>
+<rect x="312" y="18" width="276" height="68" rx="8" fill="#f8f7fc" stroke="#ded9ea" stroke-width="1.2"/>
+<text x="450.0" y="46.12" font-size="18" fill="#292339" font-weight="630" text-anchor="middle">视频</text>
+<text x="450.0" y="70.12" font-size="15" fill="#675e79" font-weight="450" text-anchor="middle">相邻两帧联合编码</text>
+<rect x="606" y="18" width="276" height="68" rx="8" fill="#f8f7fc" stroke="#ded9ea" stroke-width="1.2"/>
+<text x="744.0" y="46.12" font-size="18" fill="#292339" font-weight="630" text-anchor="middle">文本与工具接口</text>
+<text x="744.0" y="70.12" font-size="15" fill="#675e79" font-weight="450" text-anchor="middle">任务指令、技能与参数</text>
+<path d="M156 86 V113" stroke="#7750d3" stroke-width="1.7"/><path d="M156 118l-4.5 -8h9Z" fill="#7750d3"/>
+<path d="M450 86 V113" stroke="#7750d3" stroke-width="1.7"/><path d="M450 118l-4.5 -8h9Z" fill="#7750d3"/>
+<path d="M744 86 V113" stroke="#7750d3" stroke-width="1.7"/><path d="M744 118l-4.5 -8h9Z" fill="#7750d3"/>
+<rect x="18" y="118" width="570" height="72" rx="8" fill="#f7f4ff" stroke="#cabbec" stroke-width="1.2"/>
+<text x="303.0" y="148.12" font-size="18" fill="#58349f" font-weight="630" text-anchor="middle">C-RADIOv4-H 视觉编码器</text>
+<text x="303.0" y="172.12" font-size="15" fill="#675e79" font-weight="450" text-anchor="middle">图像特征与短时运动信息</text>
+<rect x="606" y="118" width="276" height="72" rx="8" fill="#f7f4ff" stroke="#cabbec" stroke-width="1.2"/>
+<text x="744.0" y="148.12" font-size="18" fill="#58349f" font-weight="630" text-anchor="middle">文本分词器</text>
+<text x="744.0" y="172.12" font-size="15" fill="#675e79" font-weight="450" text-anchor="middle">任务指令与接口说明</text>
+<path d="M303 190 V217" stroke="#7750d3" stroke-width="1.7"/><path d="M303 222l-4.5 -8h9Z" fill="#7750d3"/>
+<rect x="18" y="222" width="570" height="72" rx="8" fill="#f7f4ff" stroke="#cabbec" stroke-width="1.2"/>
+<text x="303.0" y="252.12" font-size="18" fill="#58349f" font-weight="630" text-anchor="middle">Pixel Shuffle + MLP 投影层</text>
+<text x="303.0" y="276.12" font-size="15" fill="#675e79" font-weight="450" text-anchor="middle">合并相邻的 2 × 2 个空间位置，映射至语言模型的表示空间</text>
+<path d="M303 294 V321" stroke="#7750d3" stroke-width="1.7"/><path d="M303 326l-4.5 -8h9Z" fill="#7750d3"/>
+<path d="M744 190 V321" stroke="#7750d3" stroke-width="1.7"/><path d="M744 326l-4.5 -8h9Z" fill="#7750d3"/>
+<text x="805" y="263" font-size="15" fill="#675e79" font-weight="500" text-anchor="middle">文本词元</text>
+<rect x="18" y="326" width="864" height="64" rx="8" fill="#6440b5" stroke="#6440b5" stroke-width="1.2"/>
+<text x="450.0" y="365.14" font-size="21" fill="#ffffff" font-weight="630" text-anchor="middle">4B 认知决策解码器</text>
+<path d="M126 390 V413" stroke="#7750d3" stroke-width="1.7"/><path d="M126 418l-4.5 -8h9Z" fill="#7750d3"/>
+<text x="126" y="446" font-size="17" fill="#58349f" font-weight="600" text-anchor="middle">回答问题</text>
+<path d="M342 390 V413" stroke="#7750d3" stroke-width="1.7"/><path d="M342 418l-4.5 -8h9Z" fill="#7750d3"/>
+<text x="342" y="446" font-size="17" fill="#58349f" font-weight="600" text-anchor="middle">空间推理</text>
+<path d="M558 390 V413" stroke="#7750d3" stroke-width="1.7"/><path d="M558 418l-4.5 -8h9Z" fill="#7750d3"/>
+<text x="558" y="446" font-size="17" fill="#58349f" font-weight="600" text-anchor="middle">生成计划</text>
+<path d="M774 390 V413" stroke="#7750d3" stroke-width="1.7"/><path d="M774 418l-4.5 -8h9Z" fill="#7750d3"/>
+<text x="774" y="446" font-size="17" fill="#58349f" font-weight="600" text-anchor="middle">调用工具</text>
+</g></svg>

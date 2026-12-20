@@ -1,0 +1,64 @@
+# Training artifacts and local datasets
+/outputs/
+/checkpoints/
+/logs/
+/wandb/
+/swanlab/
+/examples/taichu/data/
+*.log
+*.pid
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.parquet
+*.arrow
+
+# Python build products, environments, and caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.venv/
+venv/
+.cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Machine-local configuration and credentials
+.env
+.env.*
+!.env.example
+.credentials*
+credentials.yaml
+credentials.json
+/examples/taichu/runtime_env_async.yaml
+/examples/taichu/runtime_env_sync.yaml
+
+# Editor state
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Released robot start manifests
+!/data/libero/*.parquet
+!/data/robotwin/*.parquet
+
+# Local Ray cluster records
+/examples/taichu/ray_cluster_records/
+
+# Private Ray operations are intentionally excluded from the public snapshot
+/examples/taichu/libero_train_megatron_async.sh
+/examples/taichu/robotwin_train_megatron_async.sh
+/examples/taichu/utils.sh
+/examples/taichu/start_ray_cluster.sh
+/examples/taichu/stop_ray_cluster.sh
+/examples/taichu/ray_cluster_common.sh
+/examples/taichu/ray_cluster_status.sh
+/examples/taichu/ray_job_control.py
+/tests/taichu/test_ray_job_control.py

@@ -1,0 +1,17 @@
+# Copy to runtime_env_async.yaml and configure local networking/services as needed.
+working_dir: ./
+excludes:
+  - "/.git/"
+  - "/outputs/"
+  - "/logs/"
+  - "/build/"
+  - "/examples/taichu/data/"
+  - "**/__pycache__/"
+  - "**/*.pyc"
+  - "**/*.pt"
+  - "**/*.ckpt"
+env_vars:
+  TORCH_NCCL_AVOID_RECORD_STREAMS: "1"
+  CUDA_DEVICE_MAX_CONNECTIONS: "1"
+  HYDRA_FULL_ERROR: "1"
+  NCCL_DEBUG: "WARN"

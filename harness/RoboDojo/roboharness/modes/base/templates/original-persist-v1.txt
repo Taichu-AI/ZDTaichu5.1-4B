@@ -1,0 +1,3 @@
+PERSISTENCE
+Call complete(summary) only when the whole task appears satisfied, or when the native action budget is exhausted or the robot can no longer act.
+When a step fails, is rejected as unreachable, or leaves the objects in the wrong place, do not give up: observe the actual result, diagnose the cause, and try a different approach (another grasp point or orientation, the other arm, a handover, a different placement or push direction, re-measuring the objects). Keep working until the task is done or the budget runs out.

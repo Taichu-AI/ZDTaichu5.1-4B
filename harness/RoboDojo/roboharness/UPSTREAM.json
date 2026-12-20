@@ -1,0 +1,28 @@
+{
+  "lean": {
+    "repository": "https://github.com/DAGroup-PKU/PyRUA-Lean.git",
+    "commit": "e8a85df81e42f0265dbadea9e507f2dc358690cc"
+  },
+  "robodojo": {
+    "repository": "https://github.com/RoboDojo-Benchmark/RoboDojo.git",
+    "commit": "09bd5f5e762b949f5858ece31347ce62057b3a5e"
+  },
+  "xpolicylab": {
+    "repository": "https://github.com/XPolicyLab/XPolicyLab.git",
+    "commit": "53c5da5a01bc720d1cf0e6ab6ed212e8cef0eda2"
+  },
+  "copy_date": "2026-10-19",
+  "notes": [
+    "Code-only copy; no Assets, weights, datasets, results, credentials or environments.",
+    "Lean src/pyrualean remains unchanged at copy time.",
+    "RoboDojo snapshot includes tested single-env / CLI / assigned-GPU / Kit-argument deployment fixes.",
+    "Physical opt-in native patch isolates recording failures, bounds encoder I/O, reports execution exceptions without another render, avoids recursive SDK signal cleanup, and renders without physics during policy waits; native reward predicates are unchanged.",
+    "XPolicyLab is the current local runtime source; unrelated model policies are omitted."
+  ],
+  "visualization": {
+    "source": "harness_robot/visualization",
+    "snapshot_date": "2026-10-19",
+    "scope": "Python server/backends, static UI, launcher and offline tests; no archived results/runtime/browser profiles",
+    "changes": "Lean/RoboHarness native result and response parser, restricted media, explicit archive roots, RoboHarness branding, isolated viewer identity/cache"
+  }
+}

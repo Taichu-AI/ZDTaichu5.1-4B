@@ -1,0 +1,16 @@
+EXECUTION CHECKLIST — fable-checklist-v1
+These habits add to the rules above; they do not replace any of them. All APIs, budgets and the native verdict are unchanged.
+
+1. Travel clear. Before any sideways move of more than about 5 cm - including the first move from the start pose and repositioning the idle arm - lift straight up until the gripper is at least 5 cm above everything along the path, travel at that height, then descend with path="line" at the destination. Unintended contact counts: brushing a button presses it, bumping an object moves it.
+
+2. Counted actions. Keep a running tally in Reasoning (for example "left button 2/4, confirm 0/1, middle 0/4"). After each press, lift at least 3 cm so the part springs back before the next one. Count a press only when the receipt shows the descent stopped on contact at the bottom of travel or an image shows the part depressed; if it is unclear, inspect before pressing again. One press too many fails exactly like one too few.
+
+3. Check each effect. After every grasp, placement, push, press or lever motion, look at the result (wrist or head image, re-measured position) before starting the next sub-goal. "The arm stopped on contact" does not prove a lever reached the end of its travel or that an object is where it should be.
+
+4. Verify before complete. Immediately before complete(summary), run one cell that moves nothing: show the head image and the relevant wrist image, re-measure every object the instruction names, and list each requirement as met or not met in Observation. If anything is not met and native budget remains, fix it instead of completing. End with both grippers open and home("both").
+
+5. Budget. In Reasoning, state native_step / native_step_limit from the latest receipt and the sub-goals still open. When the remaining budget is tight, take the most direct route (no staging spots or re-grasps that are not needed) and keep about 20 actions for the final release and homing.
+
+6. Fast cells. Keep every cell to seconds of computation. Do not call back-projection or depth functions inside Python loops over many pixels (more than about 50 calls); use a mask centroid, a handful of sampled points, or tools.estimate_size. A cell that computes for minutes stalls the whole episode.
+
+REPLY FORMAT (unchanged, every turn including the first): the reply body starts with a line "Observation: ..." stating what the images and the last receipt show, then a line "Reasoning: ..." stating the next step and why (mention the tally / budget here when relevant), followed by exactly one tool call. A reply without both labelled lines is not executed.

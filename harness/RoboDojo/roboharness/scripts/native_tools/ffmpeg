@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Limit only native raw RGB recording; exec the original ffmpeg executable."""
+import os
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from lean_video_resources import configure
+
+real = os.environ['ROBOHARNESS_NATIVE_FFMPEG_REAL']
+if Path(real).resolve() == Path(sys.argv[0]).resolve():
+    raise RuntimeError('refuse recursive ffmpeg resource wrapper')
+args, _ = configure(sys.argv[1:], int(os.environ.get('ROBOHARNESS_VIDEO_THREADS', '1')))
+os.execv(real, [real, *args])
