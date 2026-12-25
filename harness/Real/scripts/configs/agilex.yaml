@@ -1,0 +1,59 @@
+# AgileX Piper dual-arm
+
+robot: agilex
+
+# Deployment environment: replace <...> placeholders with local paths before deployment.
+environment:
+  python: <PYTHON_BIN>  # Python used for real-robot tasks (e.g. <CONDA_ENV>/bin/python); can be temporarily overridden with AGILEX_PYTHON
+  ros_setup: /opt/ros/noetic/setup.bash  # Main ROS environment used for live tasks
+  workspace_setups:  # Sourced in order; must be setup.bash of built workspaces
+  - <PIPER_ROS_WORKSPACE>/cobot_magic/Piper_ros_private-ros-noetic/devel/setup.bash  # Piper control and camera workspace
+
+# Camera calibration: lengths in m; pixels with origin at top-left. up/forward are directions in the base frame; parent frame of wrist camera mount is the corresponding arm's TCP; AgileX head camera uses the left base frame.
+calibration:
+  up: [0, 0, 1]
+  forward: [1, 0, 0]
+  cameras:
+    head:
+      fx: 607.2400512695312  # Horizontal focal length, px
+      fy: 606.7456665039062  # Vertical focal length, px
+      cx: 329.05865478515625  # Principal point column, px
+      cy: 243.79067993164062  # Principal point row, px
+      width: 640  # Image width, px
+      height: 480  # Image height, px
+      # 4x4 row-major pose of the camera in the parent frame; translation in m
+      mount: [
+        0.01952215465867601, -0.3878248886584274, 0.9215263106469401, 0.02203225077758747,
+        -0.9998089180919756, -0.006644866461964487, 0.018384043446855264, -0.08210986962058014,
+        -0.0010063703274326152, -0.9217091197806284, -0.38788050444947997, 0.17007871998667945,
+        0.0, 0.0, 0.0, 1.0
+      ]
+    hand_left:
+      fx: 604.443603515625  # Horizontal focal length, px
+      fy: 604.349365234375  # Vertical focal length, px
+      cx: 329.0603332519531  # Principal point column, px
+      cy: 250.83346557617188  # Principal point row, px
+      width: 640  # Image width, px
+      height: 480  # Image height, px
+      # 4x4 row-major pose of the camera in the parent frame; translation in m
+      mount: [
+        0.015243661862120672, 0.9360115169578903, 0.35163912025714883, -0.06797998556113358,
+        -0.9998829535033013, 0.014729832539852827, 0.004136583960498569, 0.002970598839595472,
+        -0.0013076951279590021, -0.3516610188171787, 0.9361264966754842, -0.09331782785430039,
+        0.0, 0.0, 0.0, 1.0
+      ]
+    hand_right:
+      fx: 604.1039428710938  # Horizontal focal length, px
+      fy: 604.1871337890625  # Vertical focal length, px
+      cx: 328.6966247558594  # Principal point column, px
+      cy: 247.9139862060547  # Principal point row, px
+      width: 640  # Image width, px
+      height: 480  # Image height, px
+      # 4x4 row-major pose of the camera in the parent frame; translation in m
+      mount: [
+        -0.025760201506053404, 0.9324658312521275, 0.36033857074374787, -0.08571214486603258,
+        -0.9993274049271019, -0.03343095700322479, 0.015070131900990075, 0.010502789746038306,
+        0.026098846335273596, -0.359707999161998, 0.9326998475173245, -0.0892069484343632,
+        0.0, 0.0, 0.0, 1.0
+      ]
+  estimated_table_z_m: -0.14723936634976706  # Estimated table height from calibration record, m; does not replace the simulation coordinate mapping reference

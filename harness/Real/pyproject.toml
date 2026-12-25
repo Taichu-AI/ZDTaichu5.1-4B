@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyrualean-real"
+version = "0.1.0"
+description = "Live robot hosts for the adjacent, unmodified official PyRUA-Lean checkout"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+
+[project.optional-dependencies]
+runtime = ["numpy", "scipy", "Pillow>=9.1", "PyYAML", "opencv-python-headless>=4.8", "httpx", "mcp>=1.8,<2", "uvicorn"]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pyrualean_real = ["hosts/real_robot_common/upstream.json"]
+
+[tool.setuptools.data-files]
+"share/pyrualean-real/scripts/configs" = ["scripts/configs/agilex.yaml", "scripts/configs/aubo.yaml", "scripts/configs/realman.yaml"]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib"]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["runs"]
+
+[tool.ruff.lint]
+select = ["E9", "F"]

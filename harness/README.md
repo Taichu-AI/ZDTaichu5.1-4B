@@ -8,7 +8,7 @@ This directory contains the robot execution harness and open-source benchmark ev
 | --- | --- | --- |
 | [`PyRUA-Lean/`](PyRUA-Lean/) | Bundled adaptation of upstream [`DAGroup-PKU/PyRUA-Lean`](https://github.com/DAGroup-PKU/PyRUA-Lean) (base commit `e8a85df`) | **LIBERO-PRO**, **RoboCasa365**, **RoboTwin 2.0** |
 | [`RoboDojo/`](RoboDojo/) | Standalone portable launcher and bundled **PyRUA-RoboDojo** runtime (`roboharness/`), reusing `PyRUA-Lean`'s RoboDojo simulator assets plus `Depth-Anything-3 (DA3)` | **RoboDojo (seed 2)** |
-| [`Real/`](Real/) | Real-robot deployment and evaluation scripts/artifacts (coming soon) | Physical dual-arm robots |
+| [`Real/`](Real/README.md) | Real-robot deployment and task execution extension (`pyrualean_real`) with ROS 1/2 driver guides, calibration configs, and live preview/execution scripts | **AgileX ALOHA (Piper)**, **Aubo C5**, **RealMan RM65-B** |
 
 ## Adaptations to Upstream `PyRUA-Lean` (`e8a85df`)
 
@@ -28,3 +28,4 @@ This directory contains the robot execution harness and open-source benchmark ev
 
 - **LIBERO-PRO / RoboCasa365 / RoboTwin 2.0 evaluation**: see [`PyRUA-Lean/evaluation/README.md`](PyRUA-Lean/evaluation/README.md)
 - **RoboDojo (seed 2) evaluation**: see [`RoboDojo/README.md`](RoboDojo/README.md)
+- **Real-robot deployment & task execution**: see [`Real/README.md`](Real/README.md)

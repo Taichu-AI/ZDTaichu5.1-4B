@@ -39,7 +39,8 @@
 
 ## News
 
-- **[2026-12]** We open-source **ZDTaichu5.1-4B** along with its complete end-to-end embodied AI stack: 4B model weights ([Hugging Face](https://huggingface.co/TaichuAI/ZDTaichu5.1-4B) / [ModelScope](https://modelscope.cn/models/TaichuAI/ZDTaichu5.1-4B)), full-parameter SFT & asynchronous online RL training pipelines, 4-suite simulation evaluation harnesses, selected **24,607** turn-reviewed RUA SFT trajectories, **11,891** online RL dataset entries, and benchmark results & real-robot demos on the [Project Blog](https://taichu-ai.github.io/ZDTaichu5.1-4B).
+- **[2026-12-25]** Open-sourced the real-robot deployment & task-execution harness under [`harness/Real/`](harness/Real/README.md), supporting **AgileX ALOHA (Piper dual-arm)**, **Aubo C5**, and **RealMan RM65-B** with ROS 1/2 driver guides, calibration configs, and live preview/execution scripts.
+- **[2026-12]** We open-source **ZDTaichu5.1-4B** along with its complete end-to-end embodied AI stack: 4B model weights ([Hugging Face](https://huggingface.co/TaichuAI/ZDTaichu5.1-4B) / [ModelScope](https://modelscope.cn/models/TaichuAI/ZDTaichu5.1-4B)), full-parameter SFT & asynchronous online RL training pipelines, 4-suite simulation & real-robot execution harnesses, selected **24,607** turn-reviewed RUA SFT trajectories, **11,891** online RL dataset entries, and benchmark results & real-robot demos on the [Project Blog](https://taichu-ai.github.io/ZDTaichu5.1-4B).
 
 ---
 
@@ -220,7 +221,7 @@ Through the unified execution harness, **ZDTaichu5.1-4B** drives physical dual-a
 
 | Asset | Links | Details |
 | :--- | :--- | :--- |
-| **Code & Harness** | [GitHub](https://github.com/Taichu-AI/ZDTaichu5.1-4B) | Full MS-SWIFT SFT adaptation, asynchronous `verl` + Megatron Bridge RL pipeline, and 4-suite simulation evaluation harnesses (real-robot scripts coming soon) |
+| **Code & Harness** | [GitHub](https://github.com/Taichu-AI/ZDTaichu5.1-4B) | Full MS-SWIFT SFT adaptation, asynchronous `verl` + Megatron Bridge RL pipeline, 4-suite simulation evaluation harnesses, and real-robot deployment harness ([`harness/Real/`](harness/Real/README.md)) |
 | **Model Weights** | [Hugging Face](https://huggingface.co/TaichuAI/ZDTaichu5.1-4B) / [ModelScope](https://modelscope.cn/models/TaichuAI/ZDTaichu5.1-4B) | 4B weights, tokenizer, dynamic-resolution image/video processor, and custom `transformers` modeling files |
 | **RUA-SFT Dataset** | [Hugging Face](https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT) / [ModelScope](https://modelscope.cn/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT) | Selected **24,607** simulated trajectories (**612,671** supervised turns, **593,858** RGB frames) across LIBERO, RoboCasa, RoboTwin & RoboDojo with turn-level `train` labels |
 | **RUA-RL Dataset** | [Hugging Face](https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-RL) / [ModelScope](https://modelscope.cn/datasets/TaichuAI/ZDTaichu5.1-RUA-RL) | **11,891** LIBERO and RoboTwin online RL training & validation dataset entries |
@@ -235,7 +236,7 @@ ZDTaichu5.1-4B/
 │   ├── PyRUA-Lean/             # Bundled PyRUA-Lean (adapted from e8a85df): LIBERO-PRO, RoboCasa365, RoboTwin 2.0
 │   │   └── evaluation/         # Portable multi-benchmark runner & fixed 700-episode manifests
 │   ├── RoboDojo/               # Standalone RoboDojo launcher & bundled RoboHarness runtime
-│   └── Real/                   # Real-robot deployment & evaluation scripts (coming soon)
+│   └── Real/                   # Real-robot deployment & execution harness (AgileX ALOHA, Aubo C5, RealMan RM65-B)
 ├── train/                      # Post-training pipelines
 │   ├── sft/                    # MS-SWIFT + mcore-bridge full-parameter multimodal & tool-call SFT
 │   ├── rl/                     # verl + NVIDIA Megatron Bridge + vLLM asynchronous online robot RL

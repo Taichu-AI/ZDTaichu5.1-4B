@@ -1,0 +1,57 @@
+# Aubo C5 single right-arm
+robot: aubo
+
+# Deployment environment: replace <...> placeholders with local paths before deployment.
+# Relative dependency paths are resolved from the project root; null means unknown or using an installed package, and will not download or install dependencies.
+environment:
+  python: <PYTHON_BIN>  # Python used for real-robot tasks (e.g. <CONDA_ENV>/bin/python); can be temporarily overridden with AUBO_PYTHON
+  ros_setup: /opt/ros/humble/setup.bash  # Main ROS environment used for live tasks
+  workspace_setups:  # Sourced in order; must be setup.bash of built workspaces
+  - <PIKA_ROS_WORKSPACE>/install/setup.bash  # data_msgs/Gripper messages and gripper workspace
+  sdk_python_dirs:  # Parent directory from which the corresponding module can be imported; Python/ABI must match the runtime environment
+    pyaubo_sdk: null  # Aubo vendor Python SDK; currently missing, location to be provided
+    pinocchio: null  # Python package directory for the kinematics library; leave as null if installed into the environment
+
+# Calibrated robot model assets: all paths are resolved relative to the Real/ root directory.
+urdf_path: src/pyrualean_real/hosts/aubo_real/description/urdf/aubo_C5_10_calibrated_pika_gripper.urdf  # Path to the calibrated URDF file, or a directory containing the default C5_39 model
+meshes: src/pyrualean_real/hosts/aubo_real/description/meshes
+
+# Coordinate mapping: world_from_base transforms native base coordinates to the LIBERO world; tcp_from_eef transforms the virtual EEF to the real TCP. Matrices are row-major, translation in m.
+frames:
+  world_from_base:
+  - [1, 0, 0, -0.80297535]
+  - [0, 1, 0, 0.0974527]
+  - [0, 0, 1, 0.8803]
+  - [0, 0, 0, 1]
+  tcp_from_eef:
+  - [0, 0, 1, 0]
+  - [0, -1, 0, 0]
+  - [1, 0, 0, 0]
+  - [0, 0, 0, 1]
+
+# Camera calibration: lengths in m; pixels with origin at top-left. up/forward are base frame axes; parent frame of the right wrist camera mount is the right arm TCP.
+calibration:
+  up: [0, 0, 1]
+  forward: [1, 0, 0]
+  cameras:
+    hand_right:
+      fx: 396.4635328659349  # Horizontal focal length, px
+      fy: 397.10286854449697  # Vertical focal length, px
+      cx: 322.11684993299406  # Principal point column, px
+      cy: 244.56785878113  # Principal point row, px
+      width: 640  # Image width, px
+      height: 480  # Image height, px
+      # 4x4 row-major pose of the camera in the parent frame; translation in m
+      mount: [
+        0.0, 0.0, 1.0, -0.132,
+        -1.0, 0.0, 0.0, 0.009,
+        0.0, -1.0, 0.0, 0.046,
+        0.0, 0.0, 0.0, 1.0
+      ]
+
+# TCP workspace in the native base frame; x/y/z are closed intervals [min, max] in m.
+workspace:
+  right:
+    x: [0.15, 1.5]
+    y: [-0.8, 0.8]
+    z: [-0.5, 0.8]

@@ -1,0 +1,93 @@
+# RealMan RM65-B single right-arm
+robot: realman
+
+# Deployment environment: replace <...> placeholders with local paths before deployment.
+# Relative dependency paths are resolved from the project root; null means unknown or using an installed package, and will not download or install dependencies.
+environment:
+  python: <PYTHON_BIN>  # Python used for real-robot tasks (e.g. <CONDA_ENV>/bin/python); can be temporarily overridden with REALMAN_PYTHON
+  ros_setup: /opt/ros/humble/setup.bash  # Main ROS environment used for live tasks
+  workspace_setups:  # Sourced in order; must be setup.bash of built workspaces
+  - <PIKA_ROS_WORKSPACE>/install/setup.bash  # data_msgs/Gripper messages and gripper workspace
+  - <REALMAN_ROS_WORKSPACE>/install/setup.bash  # rm_ros_interfaces and RealMan controller drivers
+  sdk_python_dirs:  # Parent directory from which the corresponding module can be imported; Python/ABI must match the runtime environment
+    rm65b_cascade: null  # RM65-B binary kinematics SDK; currently missing, location to be provided
+
+# Coordinate mapping: world_from_base transforms native base coordinates to the LIBERO world; tcp_from_eef transforms the virtual EEF to the real TCP. Matrices are row-major, translation in m.
+frames:
+  world_from_base:
+  - [1.0, 0.0, 0.0, -0.495788136]
+  - [0.0, 1.0, 0.0, 0.266450908]
+  - [0.0, 0.0, 1.0, 1.3734]
+  - [0.0, 0.0, 0.0, 1.0]
+  tcp_from_eef:
+  - [0, 0, 1, 0]
+  - [0, -1, 0, 0]
+  - [1, 0, 0, 0]
+  - [0, 0, 0, 1]
+
+# Camera calibration: lengths in m; pixels with origin at top-left. up/forward are base frame axes; parent frame of the right wrist camera mount is the right arm TCP.
+calibration:
+  up: [0, 0, 1]
+  forward: [1, 0, 0]
+  cameras:
+    hand_right:
+      fx: 396.2394117165976  # Horizontal focal length, px
+      fy: 396.6598203929267  # Vertical focal length, px
+      cx: 320.5747946036363  # Principal point column, px
+      cy: 237.64819141219965  # Principal point row, px
+      width: 640  # Image width, px
+      height: 480  # Image height, px
+      # 4x4 row-major pose of the camera in the parent frame; translation in m
+      mount: [
+        0.0, 0.0, 1.0, -0.132,
+        -1.0, 0.0, 0.0, 0.009,
+        0.0, -1.0, 0.0, 0.046,
+        0.0, 0.0, 0.0, 1.0
+      ]
+
+# TCP workspace in the native base frame; x/y/z are closed intervals [min, max] in m.
+workspace:
+  right:
+    x: [-0.822, 0.994]
+    y: [-0.5105, 0.1115]
+    z: [-0.458, -0.026]
+    table_contact:  # Recorded fingertip table-contact measurement; tilt_radius_m is the margin for tilted gripper fingers, in m
+      captured_at: '2026-12-22T15:32:07.061238+08:00'
+      work_frame: Base
+      tool_frame: right
+      joint_samples: 401
+      joints_rad: [-1.872821197, 0.993707685, 1.191433657, 1.395790582, -1.326601396, 1.082458426]
+      opening_m: 0.096251589
+      native_tcp_xyz_m: [0.367761177, -0.258666869, -0.460157061]
+      native_tcp_z_range_m: [-0.460177918, -0.460132664]
+      tilt_radius_m: 0.07
+
+# ROS topic settings; each entry in cameras/depth_cameras is [camera_name, topic]. Depth must be aligned with RGB.
+ros:
+  cameras:
+  - [hand_right, /camera/color/image_raw]
+  depth_cameras:
+  - [hand_right, /camera/aligned_depth_to_color/image_raw]
+
+# Joint trajectory limits: max_step_deg/max_jump_deg in degrees; settle_timeout in s.
+motion:
+  max_step_deg: 0.5
+  max_jump_deg: 15.0
+  settle_timeout: 1.0
+
+# Linear motion arrival thresholds: joint/orientation in degrees, position in mm, continuous stable duration in s.
+movel_arrival:
+  joint_deg: 2.0
+  position_mm: 2.0
+  orientation_deg: 2.0
+  stable_s: 0.15
+
+# Maximum allowed joint feedback change before starting motion, in degrees.
+max_seed_error_deg: 0.5
+
+# Controller planner parameters: speed is a percentage, timeout in s; work frame and tool name must match the controller.
+planner:
+  speed_percent: 10
+  timeout_s: 30.0
+  work_frame: Base
+  tool_frame: right

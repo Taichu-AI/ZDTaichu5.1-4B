@@ -1,0 +1,15 @@
+Real robot extension for PyRUA-Lean
+Copyright 2026 PyRUA-Lean Contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The live hosts, drivers and adapters are derived from the user-provided
+pyrua-lean-sim2real project and its bundled PyRUA-Lean driver sources.
+Per-file upstream source revisions are recorded in
+src/pyrualean_real/hosts/real_robot_common/upstream.json.
+
+The common robot APIs, task runner, toolkit, model loop, MCP service and
+knowledge documents are loaded from the adjacent official PyRUA-Lean
+checkout. Those source files are not redistributed in this directory.
+PyRUA-Lean and its RPent-derived components retain the notices provided
+in ../PyRUA-Lean/NOTICE and ../PyRUA-Lean/LICENSE.

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | [`PyRUA-Lean/`](PyRUA-Lean/) | 基于上游 [`DAGroup-PKU/PyRUA-Lean`](https://github.com/DAGroup-PKU/PyRUA-Lean)（base commit `e8a85df`）的内置适配版本 | **LIBERO-PRO**、**RoboCasa365**、**RoboTwin 2.0** |
 | [`RoboDojo/`](RoboDojo/) | 独立便携启动器与内置 **PyRUA-RoboDojo** 运行时（`roboharness/`），复用 `PyRUA-Lean` 的 RoboDojo 仿真资产并结合 `Depth-Anything-3 (DA3)` | **RoboDojo (seed 2)** |
-| [`Real/`](Real/) | 真机部署与评测脚本（即将开源） | 物理双臂机器人 |
+| [`Real/`](Real/README_CN.md) | 基于 `PyRUA-Lean` 的真机部署与任务执行扩展（`pyrualean_real`），提供 ROS 1/2 驱动文档、标定配置与预检/真机执行脚本 | **AgileX ALOHA（Piper 双臂）**、**Aubo C5**、**RealMan RM65-B** |
 
 ## 相对上游 `PyRUA-Lean`（`e8a85df`）的适配说明
 
@@ -28,3 +28,4 @@
 
 - **LIBERO-PRO / RoboCasa365 / RoboTwin 2.0 评测**：见 [`PyRUA-Lean/evaluation/README.md`](PyRUA-Lean/evaluation/README.md)
 - **RoboDojo (seed 2) 评测**：见 [`RoboDojo/README.md`](RoboDojo/README.md)
+- **真机部署与任务执行**：见 [`Real/README_CN.md`](Real/README_CN.md)

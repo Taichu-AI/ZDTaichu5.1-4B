@@ -39,7 +39,8 @@
 
 ## 最新动态
 
-- **[2026-12]** 正式开源 **ZDTaichu5.1-4B** 全链路具身智能栈：4B 基座模型权重（[Hugging Face](https://huggingface.co/TaichuAI/ZDTaichu5.1-4B) / [ModelScope](https://modelscope.cn/models/TaichuAI/ZDTaichu5.1-4B)）、全参数 SFT 与异步在线 RL 训练代码、四大仿真评测 Harness、部分 **24,607** 条轮次审核 RUA SFT 仿真轨迹、**11,891** 条在线 RL 数据集，以及包含真机演示与评测指标的 [技术博客](https://taichu-ai.github.io/ZDTaichu5.1-4B/zh.html)。
+- **[2026-12-25]** 正式开源真机部署与任务执行框架 [`harness/Real/`](harness/Real/README_CN.md)，支持 **AgileX ALOHA（Piper 双臂）**、**Aubo C5** 与 **RealMan RM65-B**，提供 ROS 1/2 驱动配置文档、标定示例与预检/真机执行脚本。
+- **[2026-12]** 正式开源 **ZDTaichu5.1-4B** 全链路具身智能栈：4B 基座模型权重（[Hugging Face](https://huggingface.co/TaichuAI/ZDTaichu5.1-4B) / [ModelScope](https://modelscope.cn/models/TaichuAI/ZDTaichu5.1-4B)）、全参数 SFT 与异步在线 RL 训练代码、四大仿真与真机执行 Harness、部分 **24,607** 条轮次审核 RUA SFT 仿真轨迹、**11,891** 条在线 RL 数据集，以及包含真机演示与评测指标的 [技术博客](https://taichu-ai.github.io/ZDTaichu5.1-4B/zh.html)。
 
 ---
 
@@ -220,7 +221,7 @@
 
 | 资源 | 链接 | 说明 |
 | :--- | :--- | :--- |
-| **代码与 Harness** | [GitHub](https://github.com/Taichu-AI/ZDTaichu5.1-4B) | MS-SWIFT SFT 全参数训练适配、异步 `verl` + Megatron Bridge RL 管线以及四大仿真评测框架（真机部署脚本即将开源） |
+| **代码与 Harness** | [GitHub](https://github.com/Taichu-AI/ZDTaichu5.1-4B) | MS-SWIFT SFT 全参数训练适配、异步 `verl` + Megatron Bridge RL 管线、四大仿真评测框架以及真机部署执行框架（[`harness/Real/`](harness/Real/README_CN.md)） |
 | **模型权重** | [Hugging Face](https://huggingface.co/TaichuAI/ZDTaichu5.1-4B) / [ModelScope](https://modelscope.cn/models/TaichuAI/ZDTaichu5.1-4B) | 4B 基座权重、tokenizer、动态分辨率图像/视频 processor 及 `transformers` 自定义建模文件 |
 | **RUA-SFT 数据集** | [Hugging Face](https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT) / [ModelScope](https://modelscope.cn/datasets/TaichuAI/ZDTaichu5.1-RUA-SFT) | 部分开源 **24,607** 条仿真轨迹（**612,671** 有效监督轮次、**593,858** 帧 RGB 图像），覆盖 LIBERO / RoboCasa / RoboTwin / RoboDojo 并带轮次级 `train` 标签 |
 | **RUA-RL 数据集** | [Hugging Face](https://huggingface.co/datasets/TaichuAI/ZDTaichu5.1-RUA-RL) / [ModelScope](https://modelscope.cn/datasets/TaichuAI/ZDTaichu5.1-RUA-RL) | **11,891** 条 LIBERO 与 RoboTwin 在线强化学习训练/验证数据集 |
@@ -235,7 +236,7 @@ ZDTaichu5.1-4B/
 │   ├── PyRUA-Lean/             # 内置 PyRUA-Lean（基于 e8a85df 适配）：LIBERO-PRO、RoboCasa365、RoboTwin 2.0
 │   │   └── evaluation/         # 统一便携评测启动器与 700 条固定评测清单
 │   ├── RoboDojo/               # 独立 RoboDojo 启动器与内置 RoboHarness 运行时
-│   └── Real/                   # 真机部署与评测脚本（即将开源）
+│   └── Real/                   # 真机部署与任务执行框架（支持 AgileX ALOHA、Aubo C5、RealMan RM65-B）
 ├── train/                      # 后训练代码
 │   ├── sft/                    # MS-SWIFT + mcore-bridge 全参数多模态与工具调用 SFT
 │   ├── rl/                     # verl + NVIDIA Megatron Bridge + vLLM 全异步在线机器人 RL

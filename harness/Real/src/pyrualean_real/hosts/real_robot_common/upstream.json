@@ -1,0 +1,92 @@
+{
+  "repository": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+  "default_revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+  "files": [
+    {
+      "source": "src/pyrualean/hosts/real_robot_tools.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/real_robot_common/tools.py"
+    },
+    {
+      "source": "src/pyrualean/hosts/real_robot_cali.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/real_robot_common/calibration.py"
+    },
+    {
+      "source": "src/pyrualean/hosts/real_robot_sight.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/real_robot_common/sight.py"
+    },
+    {
+      "source": "src/pyrualean/hosts/sam3_http.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/sam3_http.py"
+    },
+    {
+      "source": "src/pyrualean/aubo.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/aubo_real/driver/constants.py",
+      "selection": "ROBOT, ARMS, CAMERAS, CAMERA_PNG, GRIPPER_STROKE_M"
+    },
+    {
+      "source": "src/pyrualean/hosts/aubo_env.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/aubo_real/driver/env.py"
+    },
+    {
+      "source": "src/pyrualean/hosts/aubo_kinematics.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/aubo_real/driver/kinematics.py"
+    },
+    {
+      "source": "src/pyrualean/realMan.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/realman_real/native/constants.py",
+      "selection": "ROBOT, ARMS, CAMERAS, CAMERA_PNG, GRIPPER_STROKE_M"
+    },
+    {
+      "source": "src/pyrualean/hosts/realMan_env.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/realman_real/native/env.py"
+    },
+    {
+      "source": "src/pyrualean/hosts/realMan_kinematics.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/realman_real/native/kinematics.py"
+    },
+    {
+      "source": "src/pyrualean/agilex_aloha.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/agilex_real/native/constants.py",
+      "selection": "ROBOT, ARMS, CAMERAS, CAMERA_PNG, GRIPPER_STROKE_M"
+    },
+    {
+      "source": "src/pyrualean/hosts/agilex_aloha_env.py",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "src/pyrualean_real/hosts/agilex_real/native/env.py"
+    },
+    {
+      "source": "src/pyrualean/hosts/agilex_aloha_kinematics.py",
+      "revision": "4116f567a84bb64cbcc6fba6da0d411c5b00e6c5",
+      "destination": "src/pyrualean_real/hosts/agilex_real/native/kinematics.py"
+    },
+    {
+      "source": "src/pyrualean/hosts/aubo_cali.yaml",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "scripts/configs/aubo.yaml",
+      "selection": "calibration"
+    },
+    {
+      "source": "LICENSE",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "LICENSE"
+    },
+    {
+      "source": "NOTICE",
+      "revision": "d34fd94141d80a9dcb8181ed50b3c59991338a73",
+      "destination": "NOTICE"
+    }
+  ],
+  "note": "Piper kinematics retains the 400 mm native reference frame; measured rig spacing is applied by robotwin_adapter.",
+  "migration_note": "Shared pyrualean core is imported from sibling harness/PyRUA-Lean; only live hardware extensions are included here."
+}
